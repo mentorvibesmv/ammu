@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Ceremony Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #030b17;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 16px;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .invitation-card {
+    position: relative;
+    width: 100%;
+    max-width: 372px;
+    aspect-ratio: 372 / 700;
+    background: linear-gradient(
+      180deg,
+      #04142b 0%,
+      #082447 22%,
+      #0a2b52 48%,
+      #07203f 72%,
+      #0d2336 86%,
+      #1a2b34 100%
+    );
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    container-type: inline-size;
+  }
+
+  .scene-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .content-layer {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 13.5cqw 5cqw 0 5cqw;
+  }
+
+  .intro-text {
+    font-family: 'Lora', serif;
+    color: #f3f6fa;
+    font-size: 3.45cqw;
+    line-height: 1.38;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+    margin-bottom: 2.2cqw;
+  }
+
+  .main-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 11.2cqw;
+    line-height: 1.08;
+    font-weight: 400;
+    background: linear-gradient(180deg, #fff1a8 0%, #f5cb5c 45%, #d69c2f 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.75));
+    padding: 0 1cqw;
+  }
+
+  .of-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68cqw;
+    margin: 0.4cqw 0 1.4cqw 0;
+  }
+
+  .of-word {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    color: #ffffff;
+    font-size: 5cqw;
+    margin: 0 2.6cqw;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
+  }
+
+  .couple-names {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 3.8cqw;
+  }
+
+  .name-text {
+    font-family: 'Alex Brush', cursive;
+    color: #ffffff;
+    font-size: 12.6cqw;
+    line-height: 0.96;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+  }
+
+  .ampersand-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0.6cqw 0 0.8cqw 0;
+  }
+
+  .ampersand-text {
+    font-family: 'Lora', serif;
+    color: #ffffff;
+    font-size: 6.2cqw;
+    line-height: 1;
+    font-weight: 400;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.65);
+  }
+
+  .details-block {
+    width: 71cqw;
+    display: flex;
+    flex-direction: column;
+    gap: 2.3cqw;
+    text-align: left;
+    margin-left: 4cqw;
+  }
+
+  .detail-row {
+    display: flex;
+    align-items: center;
+    gap: 3.4cqw;
+  }
+
+  .detail-row.venue-row {
+    align-items: flex-start;
+    margin-top: 1cqw;
+  }
+
+  .icon-box {
+    width: 6.2cqw;
+    height: 6.2cqw;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .venue-row .icon-box {
+    margin-top: 0.3cqw;
+  }
+
+  .detail-text {
+    font-family: 'Montserrat', sans-serif;
+    color: #ffffff;
+    font-size: 4cqw;
+    font-weight: 600;
+    line-height: 1.25;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+  }
+
+  .detail-text sup {
+    font-size: 2.4cqw;
+    font-weight: 600;
+    vertical-align: super;
+    margin-left: 0.1cqw;
+  }
+
+  .venue-details {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .venue-heading {
+    font-family: 'Montserrat', sans-serif;
+    color: #f6cd61;
+    font-size: 4.1cqw;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 0.8cqw;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+  }
+
+  .venue-address {
+    font-family: 'Montserrat', sans-serif;
+    color: #f1f5f9;
+    font-size: 3.15cqw;
+    font-weight: 500;
+    line-height: 1.48;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+  }
+
+  .bottom-ornament {
+    width: 72cqw;
+    margin: 3.6cqw 0 1.4cqw 0;
+    display: flex;
+    justify-content: center;
+  }
+
+  .closing-quote {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    color: #f8fafc;
+    font-size: 3.7cqw;
+    line-height: 1.38;
+    font-weight: 500;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
+  }
+</style>
+</head>
+<body>
+  <div class="invitation-card">
+    <!-- Full-bleed Illustrated Vector Scene -->
+    <svg class="scene-svg" viewBox="0 0 372 700" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- Sky & Night Atmosphere Gradients -->
+        <radialGradient id="topCenterGlow" cx="50%" cy="22%" r="55%">
+          <stop offset="0%" stop-color="#174a82" stop-opacity="0.65"/>
+          <stop offset="60%" stop-color="#0a2649" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#041226" stop-opacity="0"/>
+        </radialGradient>
+
+        <radialGradient id="lanternWarmGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#fff9d6" stop-opacity="1"/>
+          <stop offset="28%" stop-color="#ffcf54" stop-opacity="0.75"/>
+          <stop offset="65%" stop-color="#f59e0b" stop-opacity="0.25"/>
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+        </radialGradient>
+
+        <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+          <stop offset="30%" stop-color="#ffe58f" stop-opacity="0.9"/>
+          <stop offset="70%" stop-color="#f59e0b" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+        </radialGradient>
+
+        <linearGradient id="goldMetal" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#9e6d1c"/>
+          <stop offset="35%" stop-color="#f7d36f"/>
+          <stop offset="65%" stop-color="#fff0a6"/>
+          <stop offset="100%" stop-color="#8a5a10"/>
+        </linearGradient>
+
+        <linearGradient id="lanternGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#ffe082"/>
+          <stop offset="50%" stop-color="#fffbe6"/>
+          <stop offset="100%" stop-color="#ffca28"/>
+        </linearGradient>
+
+        <linearGradient id="lakeWater" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#16324a"/>
+          <stop offset="45%" stop-color="#2c4959"/>
+          <stop offset="85%" stop-color="#696353"/>
+          <stop offset="100%" stop-color="#3c3a36"/>
+        </linearGradient>
+
+        <linearGradient id="stoneTerrace" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#9c8b78"/>
+          <stop offset="40%" stop-color="#c4b299"/>
+          <stop offset="100%" stop-color="#8a7967"/>
+        </linearGradient>
+
+        <linearGradient id="groomKurta" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#fff3dc"/>
+          <stop offset="55%" stop-color="#ebd3b0"/>
+          <stop offset="100%" stop-color="#c7a982"/>
+        </linearGradient>
+
+        <linearGradient id="brideSaree" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#c91d1d"/>
+          <stop offset="55%" stop-color="#9c0e14"/>
+          <stop offset="100%" stop-color="#5e0509"/>
+        </linearGradient>
+
+        <linearGradient id="horizonHaze" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#07203f" stop-opacity="0"/>
+          <stop offset="60%" stop-color="#29485e" stop-opacity="0.45"/>
+          <stop offset="100%" stop-color="#6b634b" stop-opacity="0.7"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Ambient Night Sky Glow -->
+      <rect width="372" height="700" fill="url(#topCenterGlow)"/>
+
+      <!-- Subtle Starfield & Bokeh Dust -->
+      <g fill="#ffe89e" opacity="0.65">
+        <circle cx="48" cy="64" r="1.1"/>
+        <circle cx="92" cy="45" r="0.9"/>
+        <circle cx="155" cy="52" r="1.2"/>
+        <circle cx="235" cy="48" r="0.9"/>
+        <circle cx="295" cy="68" r="1.3"/>
+        <circle cx="332" cy="88" r="1"/>
+        <circle cx="62" cy="145" r="0.8"/>
+        <circle cx="315" cy="155" r="1.1"/>
+        <circle cx="42" cy="245" r="1.2"/>
+        <circle cx="88" cy="235" r="0.8"/>
+        <circle cx="288" cy="242" r="1"/>
+        <circle cx="338" cy="260" r="1.3"/>
+        <circle cx="34" cy="330" r="1"/>
+        <circle cx="110" cy="315" r="0.8"/>
+        <circle cx="272" cy="322" r="1.1"/>
+        <circle cx="330" cy="340" r="0.9"/>
+        <circle cx="55" cy="425" r="1.1"/>
+        <circle cx="298" cy="410" r="1"/>
+        <circle cx="46" cy="485" r="1.2"/>
+        <circle cx="268" cy="492" r="0.9"/>
+      </g>
+
+      <!-- Top String Lights & Garlands -->
+      <g>
+        <!-- Hanging Wires -->
+        <path d="M -5,12 Q 55,34 115,10" fill="none" stroke="#c89b3c" stroke-width="1.2" opacity="0.85"/>
+        <path d="M 115,10 Q 186,32 258,8" fill="none" stroke="#c89b3c" stroke-width="1.2" opacity="0.85"/>
+        <path d="M 258,8 Q 318,30 378,10" fill="none" stroke="#c89b3c" stroke-width="1.2" opacity="0.85"/>
+        <path d="M -5,28 Q 75,52 155,22" fill="none" stroke="#a67c28" stroke-width="0.9" opacity="0.65"/>
+        <path d="M 215,20 Q 295,48 378,24" fill="none" stroke="#a67c28" stroke-width="0.9" opacity="0.65"/>
+
+        <!-- Vertical Drop Strings -->
+        <line x1="28" y1="20" x2="28" y2="48" stroke="#d4a644" stroke-width="0.9"/>
+        <line x1="52" y1="24" x2="52" y2="62" stroke="#d4a644" stroke-width="0.9"/>
+        <line x1="78" y1="22" x2="78" y2="44" stroke="#d4a644" stroke-width="0.9"/>
+        <line x1="102" y1="15" x2="102" y2="34" stroke="#d4a644" stroke-width="0.9"/>
+        <line x1="142" y1="18" x2="142" y2="38" stroke="#d4a644" stroke-width="0.9"/>
+        <line x1="186" y1="22" x2="186" y2="35" stroke="#d4a644" stroke-width="0.9"/>
+        <line x1="228" y1="16" x2="228" y2="36" stroke="#d4a644" stroke-width="0.9"/>
+        <line x1="274" y1="14" x2="274" y2="38" stroke="#d4a644" stroke-width="0.9"/>
+        <line x1="302" y1="20" x2="302" y2="54" stroke="#d4a644" stroke-width="0.9"/>
+        <line x1="328" y1="22" x2="328" y2="44" stroke="#d4a644" stroke-width="0.9"/>
+
+        <!-- Glowing Fairy Bulbs -->
+        <g>
+          <circle cx="14" cy="18" r="9" fill="url(#bulbGlow)"/><circle cx="14" cy="18" r="2.2" fill="#fffbe6"/>
+          <circle cx="28" cy="48" r="11" fill="url(#bulbGlow)"/><circle cx="28" cy="48" r="2.5" fill="#fffbe6"/>
+          <circle cx="52" cy="62" r="13" fill="url(#bulbGlow)"/><circle cx="52" cy="62" r="3" fill="#fffbe6"/>
+          <circle cx="78" cy="44" r="10" fill="url(#bulbGlow)"/><circle cx="78" cy="44" r="2.3" fill="#fffbe6"/>
+          <circle cx="102" cy="34" r="9" fill="url(#bulbGlow)"/><circle cx="102" cy="34" r="2" fill="#fffbe6"/>
+          <circle cx="122" cy="12" r="8" fill="url(#bulbGlow)"/><circle cx="122" cy="12" r="2" fill="#fffbe6"/>
+          <circle cx="142" cy="38" r="9" fill="url(#bulbGlow)"/><circle cx="142" cy="38" r="2" fill="#fffbe6"/>
+          <circle cx="164" cy="20" r="8" fill="url(#bulbGlow)"/><circle cx="164" cy="20" r="2" fill="#fffbe6"/>
+          <circle cx="186" cy="35" r="8" fill="url(#bulbGlow)"/><circle cx="186" cy="35" r="1.9" fill="#fffbe6"/>
+          <circle cx="208" cy="18" r="8" fill="url(#bulbGlow)"/><circle cx="208" cy="18" r="2" fill="#fffbe6"/>
+          <circle cx="228" cy="36" r="9" fill="url(#bulbGlow)"/><circle cx="228" cy="36" r="2.1" fill="#fffbe6"/>
+          <circle cx="252" cy="10" r="8" fill="url(#bulbGlow)"/><circle cx="252" cy="10" r="2" fill="#fffbe6"/>
+          <circle cx="274" cy="38" r="10" fill="url(#bulbGlow)"/><circle cx="274" cy="38" r="2.3" fill="#fffbe6"/>
+          <circle cx="302" cy="54" r="13" fill="url(#bulbGlow)"/><circle cx="302" cy="54" r="3" fill="#fffbe6"/>
+          <circle cx="328" cy="44" r="11" fill="url(#bulbGlow)"/><circle cx="328" cy="44" r="2.5" fill="#fffbe6"/>
+          <circle cx="348" cy="24" r="10" fill="url(#bulbGlow)"/><circle cx="348" cy="24" r="2.3" fill="#fffbe6"/>
+        </g>
+      </g>
+
+      <!-- Left Hanging Ornate Indian Lantern -->
+      <g transform="translate(18, 0)">
+        <!-- Chain -->
+        <line x1="0" y1="0" x2="0" y2="142" stroke="#eab308" stroke-width="1.6" stroke-dasharray="3,2"/>
+        <circle cx="0" cy="74" r="3" fill="#facc15"/>
+        <circle cx="0" cy="138" r="4" fill="none" stroke="#facc15" stroke-width="1.5"/>
+        <!-- Ambient Warm Halo -->
+        <circle cx="0" cy="182" r="54" fill="url(#lanternWarmGlow)"/>
+        <!-- Dome Cap -->
+        <path d="M -5,142 Q 0,136 5,142 L 10,150 L -10,150 Z" fill="url(#goldMetal)"/>
+        <path d="M -10,150 Q -18,154 -22,163 L 22,163 Q 18,154 10,150 Z" fill="#1d4ed8" stroke="#facc15" stroke-width="1.2"/>
+        <path d="M -24,163 L 24,163 L 21,167 L -21,167 Z" fill="url(#goldMetal)"/>
+        <!-- Glowing Body -->
+        <polygon points="-20,167 20,167 16,204 -16,204" fill="url(#lanternGlass)" stroke="#b45309" stroke-width="1.2"/>
+        <!-- Lattice Bars -->
+        <line x1="-8" y1="167" x2="-6" y2="204" stroke="#78350f" stroke-width="1.4"/>
+        <line x1="8" y1="167" x2="6" y2="204" stroke="#78350f" stroke-width="1.4"/>
+        <path d="M -19,176 Q -13,171 -7,176 Q 0,170 7,176 Q 13,171 19,176" fill="none" stroke="#92400e" stroke-width="1.2"/>
+        <line x1="-18" y1="194" x2="18" y2="194" stroke="#92400e" stroke-width="1.1"/>
+        <!-- Bottom Base & Finial -->
+        <polygon points="-18,204 18,204 12,213 -12,213" fill="#1e3a8a" stroke="#facc15" stroke-width="1.2"/>
+        <polygon points="-10,213 10,213 3,222 -3,222" fill="url(#goldMetal)"/>
+        <circle cx="0" cy="225" r="3" fill="#facc15"/>
+        <path d="M 0,228 L -2,235 L 2,235 Z" fill="#eab308"/>
+      </g>
+
+      <!-- Right Hanging Ornate Indian Lantern -->
+      <g transform="translate(356, 0)">
+        <!-- Chain -->
+        <line x1="0" y1="0" x2="0" y2="162" stroke="#eab308" stroke-width="1.6" stroke-dasharray="3,2"/>
+        <circle cx="0" cy="88" r="3" fill="#facc15"/>
+        <circle cx="0" cy="158" r="4" fill="none" stroke="#facc15" stroke-width="1.5"/>
+        <!-- Ambient Warm Halo -->
+        <circle cx="0" cy="202" r="54" fill="url(#lanternWarmGlow)"/>
+        <!-- Dome Cap -->
+        <path d="M -5,162 Q 0,156 5,162 L 10,170 L -10,170 Z" fill="url(#goldMetal)"/>
+        <path d="M -10,170 Q -18,174 -22,183 L 22,183 Q 18,174 10,170 Z" fill="#1d4ed8" stroke="#facc15" stroke-width="1.2"/>
+        <path d="M -24,183 L 24,183 L 21,187 L -21,187 Z" fill="url(#goldMetal)"/>
+        <!-- Glowing Body -->
+        <polygon points="-20,187 20,187 16,224 -16,224" fill="url(#lanternGlass)" stroke="#b45309" stroke-width="1.2"/>
+        <!-- Lattice Bars -->
+        <line x1="-8" y1="187" x2="-6" y2="224" stroke="#78350f" stroke-width="1.4"/>
+        <line x1="8" y1="187" x2="6" y2="224" stroke="#78350f" stroke-width="1.4"/>
+        <path d="M -19,196 Q -13,191 -7,196 Q 0,190 7,196 Q 13,191 19,196" fill="none" stroke="#92400e" stroke-width="1.2"/>
+        <line x1="-18" y1="214" x2="18" y2="214" stroke="#92400e" stroke-width="1.1"/>
+        <!-- Bottom Base & Finial -->
+        <polygon points="-18,224 18,224 12,233 -12,233" fill="#1e3a8a" stroke="#facc15" stroke-width="1.2"/>
+        <polygon points="-10,233 10,233 3,242 -3,242" fill="url(#goldMetal)"/>
+        <circle cx="0" cy="245" r="3" fill="#facc15"/>
+        <path d="M 0,248 L -2,255 L 2,255 Z" fill="#eab308"/>
+      </g>
+
+      <!-- Small Ornamental Flourish Above "Groom Name" -->
+      <g transform="translate(186, 306)" fill="#f5cb5c">
+        <path d="M 0,-5 C 2,-2 5,-2 5,0 C 5,2 2,2 0,5 C -2,2 -5,2 -5,0 C -5,-2 -2,-2 0,-5 Z"/>
+        <circle cx="-8" cy="0" r="1.4"/>
+        <circle cx="8" cy="0" r="1.4"/>
+      </g>
+
+      <!-- Scenic Landscape Background (Bottom Section) -->
+      <rect x="0" y="480" width="372" height="165" fill="url(#horizonHaze)"/>
+
+      <!-- Distant Misty Hills & Tree Silhouettes -->
+      <path d="M 0,585 Q 70,565 140,582 Q 220,568 300,580 Q 340,572 372,580 L 372,625 L 0,625 Z" fill="#0d2334" opacity="0.85"/>
+
+      <!-- Left Illuminated Temple Pavilion -->
+      <g transform="translate(36, 545)">
+        <circle cx="0" cy="18" r="34" fill="url(#lanternWarmGlow)" opacity="0.55"/>
+        <!-- Tiered Shikhara Roof -->
+        <polygon points="0,-16 -14,-2 14,-2" fill="#e6b85c"/>
+        <polygon points="0,-8 -20,6 20,6" fill="#d49b3b"/>
+        <rect x="-15" y="6" width="30" height="22" fill="#3d2b1f"/>
+        <!-- Glowing Archways -->
+        <path d="M -11,28 L -11,13 Q -6,8 -2,13 L -2,28 Z" fill="#ffdf78"/>
+        <path d="M 2,28 L 2,13 Q 6,8 11,13 L 11,28 Z" fill="#ffdf78"/>
+        <rect x="-22" y="28" width="44" height="5" fill="#8c6d46"/>
+      </g>
+
+      <!-- Secondary Left Smaller Shrine -->
+      <g transform="translate(74, 578) scale(0.68)">
+        <circle cx="0" cy="15" r="28" fill="url(#lanternWarmGlow)" opacity="0.5"/>
+        <polygon points="0,-14 -16,4 16,4" fill="#d9a441"/>
+        <rect x="-12" y="4" width="24" height="20" fill="#ffdf78" opacity="0.85"/>
+      </g>
+
+      <!-- Right Illuminated Temple Pavilions -->
+      <g transform="translate(308, 566) scale(0.88)">
+        <circle cx="0" cy="16" r="34" fill="url(#lanternWarmGlow)" opacity="0.6"/>
+        <polygon points="0,-16 -15,-2 15,-2" fill="#e6b85c"/>
+        <polygon points="0,-8 -22,6 22,6" fill="#d49b3b"/>
+        <rect x="-16" y="6" width="32" height="22" fill="#473322"/>
+        <path d="M -11,28 L -11,12 Q -6,7 -2,12 L -2,28 Z" fill="#ffe484"/>
+        <path d="M 2,28 L 2,12 Q 6,7 11,12 L 11,28 Z" fill="#ffe484"/>
+        <rect x="-22" y="28" width="44" height="5" fill="#8c6d46"/>
+      </g>
+
+      <g transform="translate(274, 586) scale(0.58)">
+        <circle cx="0" cy="14" r="26" fill="url(#lanternWarmGlow)" opacity="0.45"/>
+        <polygon points="0,-14 -16,4 16,4" fill="#d9a441"/>
+        <rect x="-12" y="4" width="24" height="20" fill="#ffdf78" opacity="0.8"/>
+      </g>
+
+      <!-- Reflective Lake / Pond -->
+      <rect x="0" y="616" width="372" height="44" fill="url(#lakeWater)"/>
+      <!-- Shimmering Water Reflections -->
+      <g opacity="0.55">
+        <ellipse cx="42" cy="624" rx="18" ry="1.8" fill="#ffd970"/>
+        <ellipse cx="74" cy="630" rx="14" ry="1.4" fill="#ffd970"/>
+        <ellipse cx="305" cy="625" rx="22" ry="2" fill="#ffd970"/>
+        <ellipse cx="272" cy="632" rx="16" ry="1.4" fill="#ffd970"/>
+        <line x1="25" y1="636" x2="115" y2="636" stroke="#9ec5d6" stroke-width="0.8" opacity="0.5"/>
+        <line x1="245" y1="638" x2="345" y2="638" stroke="#9ec5d6" stroke-width="0.8" opacity="0.5"/>
+      </g>
+
+      <!-- Lush Framing Foliage & Trees (Left & Right) -->
+      <!-- Right Side Tree Canopy -->
+      <g>
+        <path d="M 372,330 Q 335,365 348,405 Q 315,435 322,485 Q 290,520 302,575 Q 260,615 245,655 L 372,655 Z" fill="#081a28"/>
+        <path d="M 372,380 Q 345,415 352,455 Q 322,485 330,535 Q 298,565 305,615 Q 275,638 258,655 L 372,655 Z" fill="#132e38"/>
+        <!-- Golden Fairy Lights & Blossoms in Right Foliage -->
+        <g fill="#ffe066">
+          <circle cx="352" cy="402" r="2.2"/><circle cx="342" cy="442" r="2.6"/><circle cx="360" cy="468" r="2"/>
+          <circle cx="332" cy="492" r="3"/><circle cx="354" cy="512" r="2.4"/><circle cx="324" cy="532" r="2.8"/>
+          <circle cx="348" cy="548" r="2.2"/><circle cx="338" cy="585" r="2.5"/><circle cx="358" cy="602" r="3"/>
+          <circle cx="318" cy="624" r="2.8"/><circle cx="295" cy="638" r="2.4"/><circle cx="275" cy="646" r="2.2"/>
+        </g>
+        <!-- White & Yellow Flowers on Right Bank -->
+        <g fill="#fff8e7">
+          <circle cx="292" cy="642" r="2.6"/><circle cx="312" cy="635" r="3"/><circle cx="330" cy="626" r="2.8"/>
+          <circle cx="346" cy="618" r="3.2"/><circle cx="362" cy="628" r="2.8"/><circle cx="268" cy="649" r="2.2"/>
+        </g>
+      </g>
+
+      <!-- Left Side Tree & Bush Foliage -->
+      <g>
+        <path d="M 0,435 Q 28,465 20,505 Q 48,535 38,575 Q 68,605 92,655 L 0,655 Z" fill="#081a28"/>
+        <path d="M 0,495 Q 32,522 25,562 Q 55,590 48,622 Q 72,638 98,655 L 0,655 Z" fill="#16323b"/>
+        <!-- Golden Fairy Lights in Left Foliage -->
+        <g fill="#ffe066">
+          <circle cx="14" cy="485" r="2.4"/><circle cx="26" cy="522" r="2.8"/><circle cx="12" cy="552" r="2.2"/>
+          <circle cx="38" cy="576" r="2.6"/><circle cx="20" cy="598" r="3"/><circle cx="48" cy="618" r="2.6"/>
+          <circle cx="68" cy="636" r="2.4"/><circle cx="84" cy="646" r="2"/>
+        </g>
+        <!-- White & Yellow Flowers on Left Bank -->
+        <g fill="#fff8e7">
+          <circle cx="18" cy="622" r="3"/><circle cx="36" cy="628" r="2.8"/><circle cx="54" cy="638" r="3.1"/>
+          <circle cx="72" cy="645" r="2.6"/><circle cx="26" cy="642" r="2.5"/><circle cx="10" cy="638" r="2.8"/>
+        </g>
+      </g>
+
+      <!-- Foreground Stone Promenade / Ghats -->
+      <path d="M 0,652 Q 186,646 372,652 L 372,700 L 0,700 Z" fill="url(#stoneTerrace)"/>
+      <!-- Stone Tile Lines -->
+      <line x1="0" y1="664" x2="372" y2="664" stroke="#6e5e4f" stroke-width="1" opacity="0.55"/>
+      <line x1="0" y1="680" x2="372" y2="680" stroke="#6e5e4f" stroke-width="1" opacity="0.55"/>
+      <line x1="48" y1="652" x2="34" y2="664" stroke="#6e5e4f" stroke-width="1" opacity="0.5"/>
+      <line x1="82" y1="664" x2="68" y2="680" stroke="#6e5e4f" stroke-width="1" opacity="0.5"/>
+      <line x1="312" y1="652" x2="328" y2="664" stroke="#6e5e4f" stroke-width="1" opacity="0.5"/>
+      <line x1="286" y1="664" x2="304" y2="680" stroke="#6e5e4f" stroke-width="1" opacity="0.5"/>
+      <line x1="336" y1="680" x2="356" y2="700" stroke="#6e5e4f" stroke-width="1" opacity="0.5"/>
+
+      <!-- South Indian Couple Seated Together Facing the Water -->
+      <g transform="translate(186, 636)">
+        <!-- Soft Ground Contact Shadow -->
+        <ellipse cx="-2" cy="61" rx="96" ry="5" fill="#3b2f26" opacity="0.45"/>
+
+        <!-- GROOM (Left, Seated Cross-legged, Back/Three-quarter View) -->
+        <g transform="translate(-38, 0)">
+          <!-- Seated Dhoti / Veshti -->
+          <path d="M -34,34 Q -46,44 -48,54 Q -42,63 -12,63 L 24,63 Q 36,61 36,52 Q 34,42 22,34 Z" fill="#f7e7ce" stroke="#b89872" stroke-width="1"/>
+          <!-- Dhoti Fold Lines & Gold Kasavu Border -->
+          <path d="M -45,53 Q -15,58 18,54" fill="none" stroke="#c9a87c" stroke-width="1.2"/>
+          <path d="M -36,46 Q -10,50 15,46" fill="none" stroke="#c9a87c" stroke-width="1"/>
+          <path d="M -72,63 Q -54,59 -38,53 L -26,59 Q -48,64 -72,63 Z" fill="#f5e3c6" stroke="#d4af37" stroke-width="1"/>
+
+          <!-- Silk Kurta Torso -->
+          <path d="M -24,-22 C -30,-14 -34,12 -32,36 L 24,36 C 28,12 26,-14 18,-22 Z" fill="url(#groomKurta)" stroke="#bfa07a" stroke-width="1"/>
+          <!-- Back Seam & Subtle Drape Folds -->
+          <line x1="-2" y1="-22" x2="-3" y2="36" stroke="#cbb08c" stroke-width="1"/>
+          <path d="M -26,12 Q -14,16 -4,12" fill="none" stroke="#cbb08c" stroke-width="0.9"/>
+          <path d="M 4,14 Q 14,18 23,13" fill="none" stroke="#cbb08c" stroke-width="0.9"/>
+
+          <!-- Left Arm Resting on Lap -->
+          <path d="M -28,-16 C -38,-4 -40,18 -34,36 L -22,38 C -24,20 -22,2 -20,-10 Z" fill="#f3dfc1" stroke="#bfa07a" stroke-width="0.9"/>
+          <!-- Right Arm Reaching Toward Bride -->
+          <path d="M 18,-18 C 28,-8 34,12 32,33 L 21,34 C 22,16 18,0 13,-12 Z" fill="#ebd3b0" stroke="#bfa07a" stroke-width="0.9"/>
+
+          <!-- Traditional Angavastram (Cream & Gold Stole over Left Shoulder) -->
+          <path d="M -22,-24 L -10,-24 L -12,48 L -25,48 Z" fill="#fff8eb" stroke="#d4af37" stroke-width="1.1"/>
+          <line x1="-19.5" y1="-24" x2="-21.5" y2="48" stroke="#d4af37" stroke-width="1.6"/>
+          <line x1="-12.5" y1="-24" x2="-14.5" y2="48" stroke="#d4af37" stroke-width="1.6"/>
+
+          <!-- Mandarin Collar -->
+          <path d="M -12,-23 Q -2,-19 8,-23 L 7,-27 Q -2,-23 -11,-27 Z" fill="#fff5e4" stroke="#bfa07a" stroke-width="0.9"/>
+
+          <!-- Neck & Head (Three-quarter back profile looking slightly right toward bride) -->
+          <path d="M -9,-26 L -8,-33 L 5,-33 L 6,-26 Z" fill="#c98a5b"/>
+          <!-- Ear & Cheek hint -->
+          <ellipse cx="8" cy="-41" rx="4.5" ry="6.5" fill="#d49566"/>
+          <!-- Thick Dark Hair -->
+          <path d="M -12,-35 C -14,-48 -6,-56 5,-55 C 14,-54 16,-45 13,-36 C 10,-33 7,-35 5,-37 C 1,-33 -7,-32 -12,-35 Z" fill="#141110"/>
+          <path d="M -9,-49 Q 0,-54 9,-48" fill="none" stroke="#2d2624" stroke-width="1.2"/>
+        </g>
+
+        <!-- BRIDE (Right, Seated Gracefully in Red & Gold Kanjeevaram Saree) -->
+        <g transform="translate(26, 4)">
+          <!-- Saree Pleats & Seated Skirt -->
+          <path d="M -28,28 C -36,36 -38,48 -34,58 L 36,58 C 44,50 40,36 28,28 Z" fill="url(#brideSaree)" stroke="#520408" stroke-width="1"/>
+          <!-- Flowing Saree Pallu / Train on Right -->
+          <path d="M 24,28 C 44,36 62,48 80,56 C 72,60 52,60 32,58 Z" fill="#b81414" stroke="#eab308" stroke-width="1.4"/>
+          <path d="M 38,38 Q 54,48 70,56" fill="none" stroke="#facc15" stroke-width="2" stroke-dasharray="3,2"/>
+          <!-- Gold Zari Motifs on Saree -->
+          <g fill="#facc15" opacity="0.85">
+            <circle cx="-18" cy="46" r="1.4"/><circle cx="-6" cy="48" r="1.4"/><circle cx="8" cy="46" r="1.4"/>
+            <circle cx="22" cy="48" r="1.4"/><circle cx="-12" cy="54" r="1.4"/><circle cx="4" cy="54" r="1.4"/>
+            <circle cx="18" cy="54" r="1.4"/><circle cx="48" cy="52" r="1.5"/><circle cx="62" cy="55" r="1.5"/>
+          </g>
+
+          <!-- Silk Blouse Back (Red with Gold Zari Border) -->
+          <path d="M -20,-16 C -24,-8 -24,12 -22,28 L 22,28 C 24,12 24,-8 18,-16 Z" fill="#a80f14" stroke="#eab308" stroke-width="1.1"/>
+          <!-- Decorative Neckline Cutout & Skin -->
+          <path d="M -10,-16 Q 0,-4 10,-16 Z" fill="#d99b6c"/>
+          <path d="M -11,-16 Q 0,-2 11,-16" fill="none" stroke="#facc15" stroke-width="1.6"/>
+          <!-- Gold Bangles & Arms -->
+          <path d="M -20,-14 C -28,-4 -32,12 -30,27 L -22,28 C -23,14 -20,0 -16,-10 Z" fill="#d99b6c"/>
+          <path d="M -21,-14 L -26,-2 L -18,0 L -15,-12 Z" fill="#a80f14" stroke="#facc15" stroke-width="1"/>
+          <line x1="-30" y1="23" x2="-22" y2="24" stroke="#facc15" stroke-width="2.2"/>
+
+          <path d="M 18,-14 C 26,-4 30,12 28,27 L 20,28 C 21,14 18,0 14,-10 Z" fill="#d99b6c"/>
+          <path d="M 18,-14 L 24,-2 L 16,0 L 13,-12 Z" fill="#a80f14" stroke="#facc15" stroke-width="1"/>
+          <line x1="20" y1="24" x2="28" y2="23" stroke="#facc15" stroke-width="2.2"/>
+
+          <!-- Diagonal Gold & Red Saree Pallu Sash Across Back -->
+          <path d="M -22,-16 L -12,-18 L 28,36 L 16,40 Z" fill="#c91818" stroke="#facc15" stroke-width="1.8"/>
+          <line x1="-17" y1="-16" x2="22" y2="38" stroke="#fde047" stroke-width="1.3" stroke-dasharray="2.5,2"/>
+
+          <!-- Neck & Head (Three-quarter back view) -->
+          <rect x="-5" y="-23" width="10" height="8" fill="#d99b6c"/>
+          <!-- Gold Necklace Hint -->
+          <path d="M -7,-18 Q 0,-14 7,-18" fill="none" stroke="#facc15" stroke-width="1.5"/>
+          <!-- Face Profile Hint (Looking Left toward Groom) -->
+          <ellipse cx="-8" cy="-32" rx="5" ry="7" fill="#e0a375"/>
+          <!-- Gold Jhumka Earring -->
+          <circle cx="-7" cy="-27" r="2.2" fill="#facc15"/>
+          <polygon points="-9,-25 -5,-25 -4,-21 -10,-21" fill="#eab308"/>
+
+          <!-- Hair Bun, Braid & Jasmine Gajra -->
+          <circle cx="1" cy="-35" r="11.5" fill="#141110"/>
+          <!-- Long Braided Hair -->
+          <path d="M -2,-25 Q 1,-10 0,8 Q -1,14 1,18" fill="none" stroke="#141110" stroke-width="6.5" stroke-linecap="round"/>
+          <!-- Gold Hair Ornaments (Jada Billa) along Braid -->
+          <circle cx="0" cy="-16" r="2" fill="#facc15"/>
+          <circle cx="0" cy="-8" r="1.8" fill="#facc15"/>
+          <circle cx="0" cy="0" r="1.6" fill="#facc15"/>
+          <circle cx="0" cy="8" r="1.4" fill="#facc15"/>
+          <!-- White Jasmine Flower Garland (Gajra) -->
+          <path d="M -7,-38 C -4,-45 7,-45 10,-37 C 12,-30 6,-24 0,-25 C -5,-25 -9,-31 -7,-38 Z" fill="none" stroke="#fffdf7" stroke-width="4.2" stroke-dasharray="3,1.5"/>
+          <circle cx="8" cy="-35" r="2.5" fill="#dc2626"/>
+        </g>
+      </g>
+    </svg>
+
+    <!-- Foreground Typography & Icons -->
+    <div class="content-layer">
+      <p class="intro-text">
+        Together with our families<br>
+        we cordially invite you to the
+      </p>
+
+      <h1 class="main-title">Wedding Ceremony</h1>
+
+      <div class="of-divider">
+        <svg width="100%" height="14" viewBox="0 0 260 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left Flourish -->
+          <line x1="8" y1="7" x2="92" y2="7" stroke="#e8be58" stroke-width="1.2"/>
+          <circle cx="95" cy="7" r="2" fill="#f7d36f"/>
+          <path d="M 97,7 C 101,3 106,3 109,7 C 106,11 101,11 97,7 Z" stroke="#f7d36f" stroke-width="1.1" fill="none"/>
+          <!-- Right Flourish -->
+          <path d="M 163,7 C 159,3 154,3 151,7 C 154,11 159,11 163,7 Z" stroke="#f7d36f" stroke-width="1.1" fill="none"/>
+          <circle cx="165" cy="7" r="2" fill="#f7d36f"/>
+          <line x1="168" y1="7" x2="252" y2="7" stroke="#e8be58" stroke-width="1.2"/>
+        </svg>
+        <span class="of-word" style="position: absolute;">of</span>
+      </div>
+
+      <div class="couple-names">
+        <div class="name-text">Bride Name</div>
+        <div class="ampersand-row">
+          <span class="ampersand-text">&amp;</span>
+        </div>
+        <div class="name-text">Groom Name</div>
+      </div>
+
+      <div class="details-block">
+        <!-- Date Row -->
+        <div class="detail-row">
+          <div class="icon-box">
+            <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="#f6cd61" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="17" rx="2.5"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="9.5" x2="21" y2="9.5"/>
+              <rect x="7" y="13" width="2" height="2" fill="#f6cd61" stroke="none"/>
+              <rect x="11" y="13" width="2" height="2" fill="#f6cd61" stroke="none"/>
+              <rect x="15" y="13" width="2" height="2" fill="#f6cd61" stroke="none"/>
+              <rect x="7" y="16.5" width="2" height="2" fill="#f6cd61" stroke="none"/>
+              <rect x="11" y="16.5" width="2" height="2" fill="#f6cd61" stroke="none"/>
+            </svg>
+          </div>
+          <div class="detail-text">Saturday, 14<sup>th</sup> June 2025</div>
+        </div>
+
+        <!-- Time Row -->
+        <div class="detail-row">
+          <div class="icon-box">
+            <svg width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="#f6cd61" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9.5"/>
+              <polyline points="12 6.5 12 12 15.8 14"/>
+            </svg>
+          </div>
+          <div class="detail-text">at 10.30 AM</div>
+        </div>
+
+        <!-- Venue Row -->
+        <div class="detail-row venue-row">
+          <div class="icon-box">
+            <svg width="100%" height="100%" viewBox="0 0 24 24" fill="#f6cd61">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+          </div>
+          <div class="venue-details">
+            <div class="venue-heading">Venue:</div>
+            <div class="venue-address">
+              Sri Venkateswara Thirumana Mandapam,<br>
+              123 Wedding Hall Road,<br>
+              Chennai – 600 001.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Filigree Divider -->
+      <div class="bottom-ornament">
+        <svg width="100%" height="18" viewBox="0 0 270 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="6" y1="9" x2="104" y2="9" stroke="#e8be58" stroke-width="1.2"/>
+          <line x1="166" y1="9" x2="264" y2="9" stroke="#e8be58" stroke-width="1.2"/>
+          <!-- Central Floral Filigree -->
+          <path d="M 135,2 C 139,6 139,12 135,16 C 131,12 131,6 135,2 Z" stroke="#f7d36f" stroke-width="1.3" fill="none"/>
+          <path d="M 135,9 C 127,2 117,3 114,9 C 117,15 127,16 135,9 Z" stroke="#f7d36f" stroke-width="1.2" fill="none"/>
+          <path d="M 135,9 C 143,2 153,3 156,9 C 153,15 143,16 135,9 Z" stroke="#f7d36f" stroke-width="1.2" fill="none"/>
+          <path d="M 114,9 C 110,5 106,6 105,9 C 106,12 110,13 114,9 Z" stroke="#f7d36f" stroke-width="1.1" fill="none"/>
+          <path d="M 156,9 C 160,5 164,6 165,9 C 164,12 160,13 156,9 Z" stroke="#f7d36f" stroke-width="1.1" fill="none"/>
+          <circle cx="135" cy="9" r="2" fill="#f7d36f"/>
+        </svg>
+      </div>
+
+      <p class="closing-quote">
+        Your presence will make<br>
+        our celebration more special...
+      </p>
+    </div>
+  </div>
+</body>
+</html>

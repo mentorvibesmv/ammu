@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Anika &amp; Nikhil — Meet us in the rain | Munnar, Kerala</title>
+  <meta name="description" content="Wedding invitation for Anika & Nikhil — 18 July 2027, Rainwood House, Munnar, Kerala." />
+
+  <!-- Google Fonts: Cormorant Garamond, Pinyon Script, Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Pinyon+Script&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & RESET
+       ===================================================================== */
+    :root {
+      --forest: #0E3B33;
+      --pine: #092822;
+      --cream: #FBF6EE;
+      --parchment: #EDE2C8;
+      --parchment-soft: #F3EBD8;
+      --red: #A63429;
+      --red-soft: #C8564B;
+      --gold: #C8A96A;
+      --sage: #5A756B;
+      --ink: #1C2623;
+      --ink-muted: #586660;
+      --line-light: rgba(14, 59, 51, 0.14);
+      --line-gold: rgba(200, 169, 106, 0.45);
+      --line-cream: rgba(251, 246, 238, 0.22);
+
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-script: 'Pinyon Script', 'Cormorant Garamond', cursive;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --shadow-editorial: 0 30px 80px rgba(9, 40, 34, 0.18), 0 8px 24px rgba(9, 40, 34, 0.08);
+      --shadow-soft: 0 14px 36px rgba(9, 40, 34, 0.10);
+      --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+      background-color: var(--parchment);
+    }
+
+    body {
+      font-family: var(--font-serif);
+      color: var(--ink);
+      background-color: var(--parchment);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.rain-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    /* Centered Mobile-First Editorial Canvas */
+    .canvas-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: var(--cream);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-editorial);
+      min-height: 100vh;
+    }
+
+    @media (min-width: 520px) {
+      body {
+        padding: 28px 0 48px;
+        background:
+          radial-gradient(circle at 20% 10%, rgba(251, 246, 238, 0.7), transparent 50%),
+          radial-gradient(circle at 80% 90%, rgba(14, 59, 51, 0.08), transparent 55%),
+          var(--parchment);
+      }
+      .canvas-shell {
+        border-radius: 28px;
+        border: 1px solid rgba(14, 59, 51, 0.08);
+      }
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    /* Subtle Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s var(--ease-cinema), transform 0.85s var(--ease-cinema);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* Shared Typography */
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--sage);
+      display: inline-block;
+    }
+    .eyebrow--cream {
+      color: rgba(251, 246, 238, 0.78);
+    }
+    .eyebrow--gold {
+      color: var(--gold);
+    }
+
+    .display-script {
+      font-family: var(--font-script);
+      font-weight: 400;
+      line-height: 1.08;
+    }
+
+    .editorial-italic {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      line-height: 1.16;
+    }
+
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px auto;
+      width: 100%;
+      max-width: 180px;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* =====================================================================
+       FLOATING REPLAY RAIN BUTTON
+       ===================================================================== */
+    .rain-replay-fab {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 420;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(251, 246, 238, 0.35);
+      background: rgba(9, 40, 34, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(9, 40, 34, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+      transition: opacity 0.45s ease, transform 0.45s ease, background 0.2s ease;
+    }
+    .rain-replay-fab.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .rain-replay-fab:hover {
+      background: var(--forest);
+    }
+
+    /* =====================================================================
+       SCENE 1 — INTERACTIVE RAIN-DROP GLASS COVER
+       ===================================================================== */
+    .rain-cover {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background:
+        linear-gradient(180deg, rgba(9, 40, 34, 0.56) 0%, rgba(14, 59, 51, 0.62) 55%, rgba(9, 40, 34, 0.80) 100%),
+        url('https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1400&q=85') center/cover no-repeat,
+        linear-gradient(160deg, #174B40 0%, #092822 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+      transition: opacity 1.05s var(--ease-cinema), transform 1.15s var(--ease-cinema), visibility 1.05s;
+    }
+    .rain-cover.is-cleared {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .rain-backdrop-blur {
+      position: absolute;
+      inset: -16px;
+      backdrop-filter: blur(8px) saturate(1.1);
+      -webkit-backdrop-filter: blur(8px) saturate(1.1);
+      background: radial-gradient(circle at 50% 42%, rgba(251, 246, 238, 0.06), rgba(9, 40, 34, 0.45));
+      pointer-events: none;
+      transition: backdrop-filter 1s ease;
+    }
+
+    #rainCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .rain-cover-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 28px 24px;
+      max-width: 390px;
+      color: var(--cream);
+      pointer-events: none;
+      transition: transform 0.7s var(--ease-cinema), opacity 0.6s ease;
+    }
+    .rain-cover.is-cleared .rain-cover-content {
+      transform: translateY(-18px) scale(0.96);
+      opacity: 0;
+    }
+
+    .rain-umbrella {
+      margin: 0 auto 20px;
+      width: 58px;
+      height: 58px;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.3));
+      animation: gentleSway 4.2s ease-in-out infinite;
+    }
+
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-2.5deg) translateY(0); }
+      50% { transform: rotate(2.5deg) translateY(-4px); }
+    }
+
+    .rain-title {
+      font-family: var(--font-script);
+      font-size: clamp(3.3rem, 11vw, 4.4rem);
+      font-weight: 400;
+      color: var(--cream);
+      line-height: 1.04;
+      margin: 14px 0 28px;
+      text-shadow: 0 6px 26px rgba(9, 40, 34, 0.55);
+    }
+
+    .rain-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(251, 246, 238, 0.5);
+      background: rgba(251, 246, 238, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      animation: pulsePill 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulsePill {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 246, 238, 0.28); }
+      50% { box-shadow: 0 0 0 10px rgba(251, 246, 238, 0); }
+    }
+
+    .rain-hint-sub {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: rgba(251, 246, 238, 0.72);
+    }
+
+    /* =====================================================================
+       SCENE 2 — WEDDING HERO SECTION
+       ===================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: center;
+      padding: 96px 28px 68px;
+      background: linear-gradient(175deg, #274D43 0%, #0E3B33 60%, #092822 100%);
+      overflow: hidden;
+      color: var(--cream);
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: -8% 0;
+      z-index: 0;
+      will-change: transform;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      filter: saturate(0.95) contrast(1.04);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(9, 40, 34, 0.34) 0%,
+        rgba(9, 40, 34, 0.22) 38%,
+        rgba(9, 40, 34, 0.70) 76%,
+        rgba(9, 40, 34, 0.92) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .hero-names {
+      font-family: var(--font-script);
+      font-size: clamp(3.6rem, 13vw, 4.7rem);
+      color: var(--cream);
+      line-height: 1.02;
+      margin: 10px 0 14px;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.38);
+    }
+
+    .hero-amp {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.78em;
+      margin: 0 2px;
+    }
+
+    .hero-divider {
+      width: 72px;
+      height: 1px;
+      background: var(--gold);
+      margin: 16px auto;
+      opacity: 0.85;
+    }
+
+    .hero-date {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+
+    .hero-location {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: rgba(251, 246, 238, 0.88);
+    }
+
+    .scroll-cue {
+      position: relative;
+      z-index: 2;
+      margin-top: 38px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: rgba(251, 246, 238, 0.76);
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      animation: floatDown 2.2s ease-in-out infinite;
+    }
+    @keyframes floatDown {
+      0%, 100% { transform: translateY(0); opacity: 0.75; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+
+    /* =====================================================================
+       SECTION A — WELCOME MESSAGE
+       ===================================================================== */
+    .welcome-section {
+      background-color: var(--cream);
+      padding: 76px 30px;
+      text-align: center;
+    }
+
+    .welcome-headline {
+      font-size: clamp(2.15rem, 7vw, 2.7rem);
+      color: var(--forest);
+      margin: 10px 0 8px;
+    }
+
+    .welcome-body {
+      font-size: 1.12rem;
+      line-height: 1.85;
+      color: var(--ink-muted);
+      margin-top: 16px;
+    }
+
+    .welcome-sign {
+      margin-top: 26px;
+      font-family: var(--font-script);
+      font-size: 2rem;
+      color: var(--red);
+    }
+
+    /* =====================================================================
+       SCENE 3 — OUR FIRST DATE (DEEP FOREST GREEN)
+       ===================================================================== */
+    .first-date-section {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(200, 169, 106, 0.08), transparent 55%),
+        var(--forest);
+      color: var(--cream);
+      padding: 80px 26px;
+      text-align: center;
+      position: relative;
+    }
+
+    .first-date-headline {
+      font-size: clamp(2.15rem, 7.2vw, 2.75rem);
+      color: var(--cream);
+      margin: 10px 0 18px;
+    }
+
+    .first-date-story {
+      font-size: 1.12rem;
+      line-height: 1.82;
+      color: rgba(251, 246, 238, 0.86);
+      max-width: 390px;
+      margin: 0 auto 34px;
+    }
+
+    .tea-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(200, 169, 106, 0.35);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+      background: linear-gradient(145deg, #273E36, #102821);
+      aspect-ratio: 4 / 3;
+    }
+    .tea-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.2s var(--ease-cinema);
+    }
+    .tea-frame:hover img {
+      transform: scale(1.04);
+    }
+
+    .tea-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 40, 34, 0.12) 0%, transparent 45%, rgba(9, 40, 34, 0.62) 100%);
+      pointer-events: none;
+    }
+
+    /* Animated Rising Steam Wisps */
+    .steam-layer {
+      position: absolute;
+      bottom: 34%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 180px;
+      height: 120px;
+      pointer-events: none;
+      overflow: visible;
+    }
+    .steam-wisp {
+      position: absolute;
+      bottom: 0;
+      width: 24px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(251, 246, 238, 0.34) 0%, rgba(251, 246, 238, 0) 72%);
+      filter: blur(7px);
+      animation: riseSteam 4.5s ease-in-out infinite;
+    }
+    .steam-wisp:nth-child(1) { left: 26px; animation-delay: 0s; animation-duration: 4.8s; }
+    .steam-wisp:nth-child(2) { left: 48px; animation-delay: 1.4s; animation-duration: 5.2s; }
+    .steam-wisp:nth-child(3) { right: 42px; animation-delay: 0.7s; animation-duration: 4.6s; }
+    .steam-wisp:nth-child(4) { right: 20px; animation-delay: 2.1s; animation-duration: 5.4s; }
+
+    @keyframes riseSteam {
+      0% { transform: translateY(10px) translateX(0) scaleX(0.8); opacity: 0; }
+      28% { opacity: 0.75; }
+      72% { transform: translateY(-48px) translateX(10px) scaleX(1.3); opacity: 0.45; }
+      100% { transform: translateY(-92px) translateX(-8px) scaleX(1.7); opacity: 0; }
+    }
+
+    .tea-caption {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.96rem;
+      color: rgba(251, 246, 238, 0.72);
+    }
+
+    /* =====================================================================
+       SCENE 4 — WEDDING SCHEDULE
+       ===================================================================== */
+    .schedule-section {
+      background-color: var(--cream);
+      padding: 80px 28px;
+      text-align: center;
+    }
+
+    .schedule-umbrella {
+      margin: 0 auto 18px;
+      width: 44px;
+      height: 44px;
+    }
+
+    .schedule-headline {
+      font-size: clamp(2.2rem, 7.2vw, 2.75rem);
+      color: var(--forest);
+      margin: 10px 0 12px;
+    }
+
+    .schedule-sub {
+      font-size: 1.08rem;
+      color: var(--ink-muted);
+      max-width: 340px;
+      margin: 0 auto 28px;
+      line-height: 1.7;
+    }
+
+    .date-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 32px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--line-gold);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(237, 226, 200, 0.35));
+      margin-bottom: 32px;
+    }
+    .date-badge-day {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      color: var(--red);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .date-badge-main {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 500;
+      color: var(--forest);
+      letter-spacing: 0.03em;
+    }
+
+    .events-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 22px 0;
+      border-top: 1px solid var(--line-light);
+      border-bottom: 1px solid var(--line-light);
+      margin-bottom: 32px;
+    }
+    .event-col-label {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--forest);
+      margin-bottom: 4px;
+    }
+    .event-col-time {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+    }
+    .events-heart {
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-save-date {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--forest);
+      background: transparent;
+      color: var(--forest);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.28s var(--ease-cinema);
+    }
+    .btn-save-date:hover {
+      background: var(--forest);
+      color: var(--cream);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* =====================================================================
+       SECTION C — PHOTO GALLERY & LIGHTBOX
+       ===================================================================== */
+    .gallery-section {
+      background-color: var(--parchment-soft);
+      padding: 76px 22px;
+      text-align: center;
+    }
+
+    .gallery-headline {
+      font-size: clamp(2.15rem, 7vw, 2.7rem);
+      color: var(--forest);
+      margin: 10px 0 6px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .gallery-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: zoom-in;
+      background: linear-gradient(135deg, #274D43, #0E3B33);
+      box-shadow: 0 10px 26px rgba(9, 40, 34, 0.12);
+      border: 1px solid rgba(14, 59, 51, 0.08);
+    }
+    .gallery-card--tall {
+      aspect-ratio: 3 / 4;
+    }
+    .gallery-card--square {
+      aspect-ratio: 1 / 1;
+    }
+    .gallery-card--offset {
+      transform: translateY(16px);
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease-cinema);
+    }
+    .gallery-card:hover img {
+      transform: scale(1.07);
+    }
+    .gallery-card-cap {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 26px 12px 10px;
+      background: linear-gradient(180deg, transparent, rgba(9, 40, 34, 0.82));
+      color: var(--cream);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.88rem;
+      text-align: left;
+      opacity: 0.92;
+    }
+
+    /* Fullscreen Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 600;
+      background: rgba(9, 28, 23, 0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .lightbox-img-wrap {
+      position: relative;
+      max-width: 92vw;
+      max-height: 76vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 14px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      object-fit: contain;
+    }
+    .lightbox-meta {
+      margin-top: 16px;
+      text-align: center;
+      color: var(--cream);
+    }
+    .lightbox-caption {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+    }
+    .lightbox-counter {
+      margin-top: 4px;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: rgba(251, 246, 238, 0.65);
+    }
+    .lb-btn {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(251, 246, 238, 0.3);
+      background: rgba(14, 59, 51, 0.6);
+      color: var(--cream);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .lb-btn:hover {
+      background: var(--forest);
+      transform: scale(1.06);
+    }
+    .lb-close { top: 20px; right: 20px; font-size: 24px; }
+    .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+    /* =====================================================================
+       SCENE 5 & SECTION D — THE VENUE / WOODEN HOUSE (RAINWOOD HOUSE)
+       ===================================================================== */
+    .venue-section {
+      position: relative;
+      background-color: var(--pine);
+      color: var(--cream);
+      padding-top: 0;
+    }
+
+    .venue-hero-frame {
+      position: relative;
+      width: 100%;
+      height: 410px;
+      overflow: hidden;
+      background: linear-gradient(155deg, #274B41, #092822);
+    }
+    .venue-parallax-img {
+      position: absolute;
+      inset: -12% 0;
+      will-change: transform;
+    }
+    .venue-parallax-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .venue-hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 40, 34, 0.15) 0%, transparent 45%, rgba(9, 40, 34, 0.92) 100%);
+    }
+
+    .venue-editorial-card {
+      position: relative;
+      z-index: 2;
+      margin: -56px 20px 0;
+      padding: 36px 26px;
+      border-radius: var(--radius-lg);
+      background: var(--forest);
+      border: 1px solid rgba(200, 169, 106, 0.32);
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+    }
+    .venue-name {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(2.1rem, 7vw, 2.65rem);
+      color: var(--cream);
+      margin: 8px 0 4px;
+    }
+    .venue-location {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .venue-desc {
+      font-size: 1.06rem;
+      line-height: 1.78;
+      color: rgba(251, 246, 238, 0.84);
+      margin-bottom: 24px;
+    }
+
+    .venue-map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cream);
+      text-decoration: none;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--gold);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .venue-map-link:hover {
+      opacity: 0.82;
+      transform: translateY(-1px);
+    }
+
+    .estate-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 36px 20px 56px;
+      text-align: center;
+    }
+    .estate-item {
+      padding: 16px 8px;
+      border-radius: 14px;
+      border: 1px solid rgba(251, 246, 238, 0.12);
+      background: rgba(251, 246, 238, 0.04);
+    }
+    .estate-title {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .estate-copy {
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      line-height: 1.5;
+      color: rgba(251, 246, 238, 0.72);
+    }
+
+    /* =====================================================================
+       SECTION B — INTERACTIVE RSVP SECTION
+       ===================================================================== */
+    .rsvp-section {
+      background-color: var(--cream);
+      padding: 80px 22px;
+    }
+
+    .rsvp-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--line-light);
+      padding: 38px 24px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .rsvp-headline {
+      font-size: clamp(2.15rem, 7vw, 2.65rem);
+      color: var(--forest);
+      margin: 8px 0 6px;
+    }
+    .rsvp-sub {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      font-style: italic;
+      margin-bottom: 24px;
+    }
+
+    .saved-badge {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 0 auto 20px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(14, 59, 51, 0.07);
+      color: var(--forest);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+    .saved-badge.is-visible {
+      display: inline-flex;
+    }
+
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: left;
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(14, 59, 51, 0.18);
+      background-color: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+    .field-input:focus,
+    .field-select:focus,
+    .field-textarea:focus {
+      border-color: var(--forest);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(14, 59, 51, 0.08);
+    }
+    .field-textarea {
+      resize: vertical;
+      min-height: 88px;
+    }
+
+    .pill-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .pill-option {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(14, 59, 51, 0.2);
+      background: var(--cream);
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+    .pill-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .pill-option.is-selected {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--cream);
+      box-shadow: 0 6px 16px rgba(14, 59, 51, 0.22);
+    }
+
+    .rsvp-error {
+      display: none;
+      color: var(--red);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(166, 52, 41, 0.08);
+    }
+    .rsvp-error.is-visible {
+      display: block;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 15px 24px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: var(--forest);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .btn-submit:hover {
+      background: var(--pine);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(9, 40, 34, 0.25);
+    }
+
+    /* RSVP Confirmation State */
+    .rsvp-confirmation {
+      display: none;
+      padding: 18px 8px 8px;
+      text-align: center;
+    }
+    .rsvp-confirmation.is-visible {
+      display: block;
+    }
+    .confirm-check {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .confirm-title {
+      font-family: var(--font-script);
+      font-size: 2.4rem;
+      color: var(--forest);
+      margin-bottom: 6px;
+    }
+    .confirm-detail {
+      font-size: 1.05rem;
+      color: var(--ink-muted);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .confirm-edit-btn {
+      padding: 10px 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--forest);
+      background: transparent;
+      color: var(--forest);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       FOOTER
+       ===================================================================== */
+    .footer {
+      background-color: var(--forest);
+      color: var(--cream);
+      padding: 58px 24px 48px;
+      text-align: center;
+    }
+    .footer-names {
+      font-family: var(--font-script);
+      font-size: 3rem;
+      color: var(--cream);
+      line-height: 1.08;
+      margin-bottom: 8px;
+    }
+    .footer-meta {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(251, 246, 238, 0.72);
+      margin-bottom: 26px;
+    }
+    .footer-replay-link {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(200, 169, 106, 0.6);
+      color: var(--gold);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding-bottom: 4px;
+      cursor: pointer;
+    }
+
+    /* =====================================================================
+       TOAST NOTIFICATION
+       ===================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 650;
+      padding: 12px 22px;
+      border-radius: var(--radius-pill);
+      background: var(--pine);
+      border: 1px solid var(--gold);
+      color: var(--cream);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s var(--ease-cinema);
+      white-space: nowrap;
+    }
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body class="rain-locked">
+
+  <!-- Floating Replay Rain Button -->
+  <button id="rainReplayFab" class="rain-replay-fab" type="button" aria-label="Replay rain cover">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+    </svg>
+    <span>Rain</span>
+  </button>
+
+  <!-- ===================================================================
+       SCENE 1 — INTERACTIVE RAIN-DROP GLASS COVER
+       =================================================================== -->
+  <div id="rainCover" class="rain-cover" role="button" tabindex="0" aria-label="Tap or wipe to clear the rain and open the wedding invitation">
+    <div class="rain-backdrop-blur" aria-hidden="true"></div>
+    <canvas id="rainCanvas" aria-hidden="true"></canvas>
+
+    <div class="rain-cover-content">
+      <!-- Minimal Red & Cream Umbrella Line SVG -->
+      <svg class="rain-umbrella" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 10V5" stroke="#FBF6EE" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M10 31C10 18.85 19.85 9 32 9C44.15 9 54 18.85 54 31C49 27.8 43.2 27.8 39 31C35.2 27.8 28.8 27.8 25 31C20.8 27.8 15 27.8 10 31Z" fill="rgba(166,52,41,0.75)" stroke="#FBF6EE" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M32 9C27.5 14 25 22 25 31M32 9C36.5 14 39 22 39 31" stroke="#FBF6EE" stroke-width="1.2" opacity="0.65"/>
+        <path d="M32 31V49C32 52.3 29.3 55 26 55C23.5 55 21.8 53.5 21.2 51.4" stroke="#FBF6EE" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+
+      <div>
+        <span class="eyebrow eyebrow--cream">A Wedding Invitation</span>
+      </div>
+
+      <h1 class="rain-title">Meet us in the rain</h1>
+
+      <div class="rain-pill">
+        <span>Tap to clear the rain</span>
+      </div>
+      <p class="rain-hint-sub">or wipe the glass gently</p>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MAIN CENTERED EDITORIAL CANVAS
+       =================================================================== -->
+  <div class="canvas-shell">
+
+    <!-- SCENE 2 — WEDDING HERO SECTION -->
+    <header class="hero" id="hero">
+      <div class="hero-media" id="heroParallax">
+        <img
+          src="https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1200&q=85"
+          alt="Misty tea plantations in Munnar, Kerala"
+          onerror="this.style.display='none'"
+        />
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="hero-content reveal is-visible">
+        <span class="eyebrow eyebrow--cream">The Wedding Of</span>
+        <h2 class="hero-names">Anika <span class="hero-amp">&amp;</span> Nikhil</h2>
+        <div class="hero-divider" aria-hidden="true"></div>
+        <p class="hero-date">18 July 2027</p>
+        <p class="hero-location">Munnar, Kerala</p>
+      </div>
+
+      <a href="#welcome" class="scroll-cue" aria-label="Scroll to welcome message">
+        <span>Scroll</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </a>
+    </header>
+
+    <main>
+      <!-- SECTION A — WELCOME MESSAGE -->
+      <section class="welcome-section" id="welcome">
+        <div class="reveal">
+          <span class="eyebrow">A Note to Our Loved Ones</span>
+          <h2 class="editorial-italic welcome-headline">With joy in our hearts</h2>
+
+          <div class="ornament-rule" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3C9.5 7 9.5 11.5 12 15C14.5 11.5 14.5 7 12 3Z" stroke="#A63429" stroke-width="1.3" fill="rgba(166,52,41,0.14)"/>
+              <path d="M12 15C8.5 13 5 14.5 3.5 17.5C7 19 10.5 18 12 15Z" stroke="#C8A96A" stroke-width="1.3"/>
+              <path d="M12 15C15.5 13 19 14.5 20.5 17.5C17 19 13.5 18 12 15Z" stroke="#C8A96A" stroke-width="1.3"/>
+            </svg>
+          </div>
+
+          <p class="welcome-body">
+            Some stories begin under clear skies. Ours began under a shared red umbrella, with mist drifting gently through the emerald hills of Munnar. We would be deeply honoured to welcome our dearest family and friends back to the mountains where our journey started—to celebrate love, warmth, and an intimate monsoon wedding.
+          </p>
+          <p class="welcome-sign">Anika &amp; Nikhil</p>
+        </div>
+      </section>
+
+      <!-- SCENE 3 — OUR FIRST DATE -->
+      <section class="first-date-section" id="first-date">
+        <div class="reveal">
+          <span class="eyebrow eyebrow--gold">Our First Date</span>
+          <h2 class="editorial-italic first-date-headline">One umbrella, two cups of tea</h2>
+          <p class="first-date-story">
+            We ducked into a quiet tea shop overlooking the valley to wait out an unexpected afternoon shower. Between the patter of rain on the tin roof, jasmine in the air, and two steaming cups of masala chai, we secretly hoped the rain would never stop.
+          </p>
+        </div>
+
+        <div class="tea-frame reveal reveal-delay-1">
+          <img
+            src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1000&q=85"
+            alt="Two steaming cups of tea on a cozy rainy window sill"
+            onerror="this.style.display='none'"
+          />
+          <div class="tea-vignette" aria-hidden="true"></div>
+          <div class="steam-layer" aria-hidden="true">
+            <span class="steam-wisp"></span>
+            <span class="steam-wisp"></span>
+            <span class="steam-wisp"></span>
+            <span class="steam-wisp"></span>
+          </div>
+        </div>
+        <p class="tea-caption reveal reveal-delay-2">By the second cup, we knew this was forever.</p>
+      </section>
+
+      <!-- SCENE 4 — WEDDING SCHEDULE -->
+      <section class="schedule-section" id="schedule">
+        <div class="reveal">
+          <svg class="schedule-umbrella" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 10V5" stroke="#A63429" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M10 31C10 18.85 19.85 9 32 9C44.15 9 54 18.85 54 31C49 27.8 43.2 27.8 39 31C35.2 27.8 28.8 27.8 25 31C20.8 27.8 15 27.8 10 31Z" fill="rgba(166,52,41,0.12)" stroke="#A63429" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M32 31V49C32 52.3 29.3 55 26 55C23.5 55 21.8 53.5 21.2 51.4" stroke="#A63429" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+
+          <div><span class="eyebrow">With Our Families</span></div>
+          <h2 class="editorial-italic schedule-headline">Join us in Munnar</h2>
+          <p class="schedule-sub">
+            We're going back to the hills to get married. We'd love to have you there.
+          </p>
+
+          <div class="date-badge">
+            <span class="date-badge-day">Sunday</span>
+            <span class="date-badge-main">18 July 2027</span>
+          </div>
+
+          <div class="events-row">
+            <div>
+              <div class="event-col-label">Ceremony</div>
+              <div class="event-col-time">10:30 AM</div>
+            </div>
+            <div class="events-heart" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="event-col-label">Lunch</div>
+              <div class="event-col-time">12:30 PM</div>
+            </div>
+          </div>
+
+          <button id="saveDateBtn" class="btn-save-date" type="button">
+            <span>Save the date</span>
+            <span aria-hidden="true">&darr;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- SECTION C — PHOTO GALLERY -->
+      <section class="gallery-section" id="gallery">
+        <div class="reveal">
+          <span class="eyebrow">Moments</span>
+          <h2 class="editorial-italic gallery-headline">Through the mist</h2>
+          <div class="ornament-rule" aria-hidden="true"></div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid">
+          <div class="gallery-card gallery-card--tall reveal" data-index="0">
+            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=82" alt="Traditional Indian wedding portrait" onerror="this.style.display='none'" />
+            <div class="gallery-card-cap">Written in the hills</div>
+          </div>
+          <div class="gallery-card gallery-card--square gallery-card--offset reveal reveal-delay-1" data-index="1">
+            <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=82" alt="Romantic couple moment" onerror="this.style.display='none'" />
+            <div class="gallery-card-cap">Quiet promises</div>
+          </div>
+          <div class="gallery-card gallery-card--square reveal" data-index="2">
+            <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=700&q=82" alt="Monsoon tea gardens of Munnar" onerror="this.style.display='none'" />
+            <div class="gallery-card-cap">Emerald valleys</div>
+          </div>
+          <div class="gallery-card gallery-card--tall gallery-card--offset reveal reveal-delay-1" data-index="3">
+            <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=82" alt="Silk saree wedding elegance" onerror="this.style.display='none'" />
+            <div class="gallery-card-cap">Golden threads</div>
+          </div>
+          <div class="gallery-card gallery-card--tall reveal" data-index="4">
+            <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?auto=format&fit=crop&w=700&q=82" alt="Wedding rings and florals" onerror="this.style.display='none'" />
+            <div class="gallery-card-cap">Forever begins</div>
+          </div>
+          <div class="gallery-card gallery-card--square gallery-card--offset reveal reveal-delay-1" data-index="5">
+            <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=700&q=82" alt="Lush green Kerala hills" onerror="this.style.display='none'" />
+            <div class="gallery-card-cap">Misty mornings</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 5 & SECTION D — THE VENUE / WOODEN HOUSE -->
+      <section class="venue-section" id="venue">
+        <div class="venue-hero-frame">
+          <div class="venue-parallax-img" id="venueParallax">
+            <img
+              src="https://images.unsplash.com/photo-1587061949409-02df41d5e562?auto=format&fit=crop&w=1100&q=85"
+              alt="Wooden hillside cottage surrounded by misty green mountains"
+              onerror="this.style.display='none'"
+            />
+          </div>
+          <div class="venue-hero-scrim" aria-hidden="true"></div>
+        </div>
+
+        <div class="venue-editorial-card reveal">
+          <span class="eyebrow eyebrow--gold">The Venue</span>
+          <h2 class="venue-name">Rainwood House</h2>
+          <p class="venue-location">Munnar, Kerala</p>
+          <p class="venue-desc">
+            A charming red-tiled wooden hillside cottage nestled amid mist-covered tea estates. Surrounded by rolling emerald slopes, cedar verandahs, and the quiet symphony of monsoon rain—an intimate sanctuary crafted for our celebration.
+          </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Munnar,+Kerala"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="venue-map-link"
+          >
+            <span>See Munnar on the map</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+
+        <div class="estate-strip reveal reveal-delay-1">
+          <div class="estate-item">
+            <div class="estate-title">The Estate</div>
+            <div class="estate-copy">Private tea gardens &amp; stone paths</div>
+          </div>
+          <div class="estate-item">
+            <div class="estate-title">The Hills</div>
+            <div class="estate-copy">Misty 1,600m mountain views</div>
+          </div>
+          <div class="estate-item">
+            <div class="estate-title">The Stay</div>
+            <div class="estate-copy">Warm wooden heritage suites</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION B — INTERACTIVE RSVP -->
+      <section class="rsvp-section" id="rsvp">
+        <div class="rsvp-card reveal">
+          <span class="eyebrow">RSVP</span>
+          <h2 class="editorial-italic rsvp-headline">Will you join us?</h2>
+          <p class="rsvp-sub">Kindly respond by 15 June 2027.</p>
+
+          <div id="savedBadge" class="saved-badge">
+            <span>&#10003;</span>
+            <span id="savedBadgeText">Response saved on this device</span>
+          </div>
+
+          <form id="rsvpForm" class="rsvp-form" novalidate>
+            <div>
+              <label class="field-label" for="guestName">Guest Name *</label>
+              <input class="field-input" id="guestName" type="text" placeholder="Enter your full name" required />
+            </div>
+
+            <div>
+              <label class="field-label" for="guestPhone">Contact Number *</label>
+              <input class="field-input" id="guestPhone" type="tel" placeholder="+91 98765 43210" required />
+            </div>
+
+            <div>
+              <span class="field-label">Attendance Confirmation *</span>
+              <div class="pill-group" id="attendanceGroup">
+                <label class="pill-option is-selected">
+                  <input type="radio" name="attendance" value="Joyfully Accept" checked />
+                  Joyfully Accept
+                </label>
+                <label class="pill-option">
+                  <input type="radio" name="attendance" value="Regretfully Decline" />
+                  Regretfully Decline
+                </label>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div>
+                <label class="field-label" for="guestCount">Attendees</label>
+                <select class="field-select" id="guestCount">
+                  <option value="1">1 Guest</option>
+                  <option value="2">2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="5">5 Guests</option>
+                  <option value="6">6 Guests</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="guestDiet">Dietary</label>
+                <select class="field-select" id="guestDiet">
+                  <option value="No Preference">No Preference</option>
+                  <option value="Vegetarian">Vegetarian</option>
+                  <option value="Vegan">Vegan</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="guestMessage">Wishes for the Couple</label>
+              <textarea class="field-textarea" id="guestMessage" placeholder="Share a warm note or blessing for Anika &amp; Nikhil..."></textarea>
+            </div>
+
+            <p id="rsvpError" class="rsvp-error" role="alert"></p>
+
+            <button type="submit" class="btn-submit" id="rsvpSubmitBtn">Confirm RSVP</button>
+          </form>
+
+          <div id="rsvpConfirmation" class="rsvp-confirmation">
+            <div class="confirm-check" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <h3 class="confirm-title" id="confirmTitle">Thank you!</h3>
+            <p class="confirm-detail" id="confirmDetail"></p>
+            <button type="button" id="editRsvpBtn" class="confirm-edit-btn">Edit Response</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-names">Anika &amp; Nikhil</div>
+      <div class="footer-meta">18 &middot; 07 &middot; 2027 &middot; Munnar, Kerala</div>
+      <button type="button" id="footerReplayRain" class="footer-replay-link">Replay the rain</button>
+    </footer>
+  </div>
+
+  <!-- FULLSCREEN LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo gallery lightbox">
+    <button id="lbClose" class="lb-btn lb-close" type="button" aria-label="Close lightbox">&times;</button>
+    <button id="lbPrev" class="lb-btn lb-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
+    <div class="lightbox-img-wrap">
+      <img id="lbImg" class="lightbox-img" src="" alt="Expanded wedding photograph" />
+    </div>
+    <div class="lightbox-meta">
+      <div id="lbCaption" class="lightbox-caption"></div>
+      <div id="lbCounter" class="lightbox-counter"></div>
+    </div>
+    <button id="lbNext" class="lb-btn lb-next" type="button" aria-label="Next photo">&rsaquo;</button>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      /* -------------------------------------------------------------------
+         TOAST HELPER
+         ------------------------------------------------------------------- */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 3000);
+      }
+
+      /* -------------------------------------------------------------------
+         SCENE 1 — INTERACTIVE RAIN-DROP GLASS COVER
+         ------------------------------------------------------------------- */
+      const rainCover = document.getElementById('rainCover');
+      const rainCanvas = document.getElementById('rainCanvas');
+      const rainReplayFab = document.getElementById('rainReplayFab');
+      const footerReplayRain = document.getElementById('footerReplayRain');
+      const ctx = rainCanvas && rainCanvas.getContext ? rainCanvas.getContext('2d') : null;
+
+      let droplets = [];
+      let streaks = [];
+      let rainAnimId = null;
+      let isRainActive = true;
+      let isPointerDown = false;
+      let wipeCount = 0;
+
+      function resizeRainCanvas() {
+        if (!rainCanvas) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        rainCanvas.width = Math.floor(window.innerWidth * dpr);
+        rainCanvas.height = Math.floor(window.innerHeight * dpr);
+        if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        seedRain();
+      }
+
+      function seedRain() {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        droplets = Array.from({ length: 85 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 3.8 + 1.4,
+          vy: Math.random() * 0.35 + 0.08,
+          alpha: Math.random() * 0.45 + 0.25
+        }));
+        streaks = Array.from({ length: 55 }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          len: Math.random() * 26 + 14,
+          vy: Math.random() * 7 + 5.5,
+          alpha: Math.random() * 0.22 + 0.08
+        }));
+      }
+
+      function drawRain() {
+        if (!ctx || !isRainActive) return;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        // Soft falling monsoon streaks
+        ctx.lineCap = 'round';
+        streaks.forEach((s) => {
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(s.x - 1.5, s.y + s.len);
+          ctx.strokeStyle = `rgba(251, 246, 238, ${s.alpha})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          s.y += s.vy;
+          if (s.y > h + 30) {
+            s.y = -30;
+            s.x = Math.random() * w;
+          }
+        });
+
+        // Clinging glass water droplets
+        droplets.forEach((d) => {
+          if (d.alpha <= 0.02) return;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(251, 246, 238, ${d.alpha * 0.55})`;
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(d.x - d.r * 0.3, d.y - d.r * 0.3, d.r * 0.35, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${d.alpha})`;
+          ctx.fill();
+          d.y += d.vy;
+          if (d.y > h + 10) {
+            d.y = -10;
+            d.x = Math.random() * w;
+          }
+        });
+
+        rainAnimId = requestAnimationFrame(drawRain);
+      }
+
+      function clearDropsNear(x, y) {
+        droplets.forEach((d) => {
+          const dist = Math.hypot(d.x - x, d.y - y);
+          if (dist < 70) {
+            d.alpha = Math.max(0, d.alpha - 0.35);
+          }
+        });
+      }
+
+      function dismissRainCover() {
+        if (!isRainActive) return;
+        isRainActive = false;
+        rainCover.classList.add('is-cleared');
+        document.body.classList.remove('rain-locked');
+        rainReplayFab.classList.add('is-visible');
+        cancelAnimationFrame(rainAnimId);
+      }
+
+      function replayRainCover() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        isRainActive = true;
+        wipeCount = 0;
+        seedRain();
+        rainCover.classList.remove('is-cleared');
+        document.body.classList.add('rain-locked');
+        rainReplayFab.classList.remove('is-visible');
+        cancelAnimationFrame(rainAnimId);
+        drawRain();
+      }
+
+      if (rainCover && ctx) {
+        resizeRainCanvas();
+        drawRain();
+        window.addEventListener('resize', () => {
+          if (isRainActive) resizeRainCanvas();
+        });
+
+        rainCover.addEventListener('pointerdown', (e) => {
+          isPointerDown = true;
+          clearDropsNear(e.clientX, e.clientY);
+        });
+        rainCover.addEventListener('pointermove', (e) => {
+          if (!isPointerDown || !isRainActive) return;
+          clearDropsNear(e.clientX, e.clientY);
+          wipeCount++;
+          if (wipeCount > 16) dismissRainCover();
+        });
+        window.addEventListener('pointerup', () => { isPointerDown = false; });
+
+        rainCover.addEventListener('click', dismissRainCover);
+        rainCover.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            dismissRainCover();
+          }
+        });
+      }
+
+      rainReplayFab.addEventListener('click', replayRainCover);
+      footerReplayRain.addEventListener('click', replayRainCover);
+
+      /* -------------------------------------------------------------------
+         SCROLL REVEALS (INTERSECTION OBSERVER)
+         ------------------------------------------------------------------- */
+      const revealNodes = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.14 });
+        revealNodes.forEach((el) => observer.observe(el));
+      } else {
+        revealNodes.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      /* -------------------------------------------------------------------
+         SUBTLE PARALLAX FOR HERO & WOODEN HOUSE
+         ------------------------------------------------------------------- */
+      const heroParallax = document.getElementById('heroParallax');
+      const venueParallax = document.getElementById('venueParallax');
+      const venueSection = document.getElementById('venue');
+      let ticking = false;
+
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const sy = window.scrollY;
+          if (heroParallax && sy < window.innerHeight * 1.2) {
+            heroParallax.style.transform = `translateY(${sy * 0.14}px)`;
+          }
+          if (venueParallax && venueSection) {
+            const rect = venueSection.getBoundingClientRect();
+            const vh = window.innerHeight;
+            if (rect.top < vh && rect.bottom > 0) {
+              const offset = (rect.top - vh * 0.5) * -0.09;
+              venueParallax.style.transform = `translateY(${offset}px)`;
+            }
+          }
+          ticking = false;
+        });
+      }, { passive: true });
+
+      /* -------------------------------------------------------------------
+         SCENE 4 — SAVE THE DATE (.ICS DOWNLOAD)
+         ------------------------------------------------------------------- */
+      const saveDateBtn = document.getElementById('saveDateBtn');
+      if (saveDateBtn) {
+        saveDateBtn.addEventListener('click', () => {
+          const ics = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//Anika and Nikhil//Wedding Invitation//EN',
+            'CALSCALE:GREGORIAN',
+            'BEGIN:VEVENT',
+            'UID:anika-nikhil-munnar-2027@wedding',
+            'DTSTAMP:20261223T120000Z',
+            'DTSTART:20270718T050000Z',
+            'DTEND:20270718T093000Z',
+            'SUMMARY:Anika & Nikhil Wedding',
+            'LOCATION:Rainwood House, Munnar, Kerala, India',
+            'DESCRIPTION:Ceremony at 10:30 AM IST followed by Lunch at 12:30 PM IST. Meet us in the rain.',
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
+
+          const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Anika-and-Nikhil-Wedding.ics';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('Saved to your calendar (.ics)');
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         SECTION C — PHOTO GALLERY LIGHTBOX
+         ------------------------------------------------------------------- */
+      const galleryCards = Array.from(document.querySelectorAll('.gallery-card'));
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lbImg');
+      const lbCaption = document.getElementById('lbCaption');
+      const lbCounter = document.getElementById('lbCounter');
+      const lbClose = document.getElementById('lbClose');
+      const lbPrev = document.getElementById('lbPrev');
+      const lbNext = document.getElementById('lbNext');
+
+      const galleryData = galleryCards.map((card) => {
+        const img = card.querySelector('img');
+        const cap = card.querySelector('.gallery-card-cap');
+        return {
+          src: img ? img.src : '',
+          alt: img ? img.alt : 'Wedding moment',
+          caption: cap ? cap.textContent.trim() : ''
+        };
+      });
+
+      let currentIndex = 0;
+
+      function updateLightbox(index) {
+        currentIndex = (index + galleryData.length) % galleryData.length;
+        const item = galleryData[currentIndex];
+        lbImg.src = item.src;
+        lbImg.alt = item.alt;
+        lbCaption.textContent = item.caption;
+        lbCounter.textContent = `${currentIndex + 1} / ${galleryData.length}`;
+      }
+
+      function openLightbox(index) {
+        updateLightbox(index);
+        lightbox.classList.add('is-open');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+      }
+
+      galleryCards.forEach((card, idx) => {
+        card.addEventListener('click', () => openLightbox(idx));
+      });
+      lbClose.addEventListener('click', closeLightbox);
+      lbPrev.addEventListener('click', () => updateLightbox(currentIndex - 1));
+      lbNext.addEventListener('click', () => updateLightbox(currentIndex + 1));
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      // Touch swipe inside lightbox
+      let lbTouchStartX = 0;
+      lightbox.addEventListener('touchstart', (e) => {
+        lbTouchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      lightbox.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].screenX - lbTouchStartX;
+        if (Math.abs(dx) > 45) {
+          updateLightbox(dx < 0 ? currentIndex + 1 : currentIndex - 1);
+        }
+      }, { passive: true });
+
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('is-open')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') updateLightbox(currentIndex - 1);
+        if (e.key === 'ArrowRight') updateLightbox(currentIndex + 1);
+      });
+
+      /* -------------------------------------------------------------------
+         SECTION B — INTERACTIVE RSVP WITH LOCALSTORAGE PERSISTENCE
+         ------------------------------------------------------------------- */
+      const RSVP_KEY = 'anika_nikhil_munnar_rsvp_v1';
+      const rsvpForm = document.getElementById('rsvpForm');
+      const rsvpConfirmation = document.getElementById('rsvpConfirmation');
+      const rsvpError = document.getElementById('rsvpError');
+      const confirmTitle = document.getElementById('confirmTitle');
+      const confirmDetail = document.getElementById('confirmDetail');
+      const editRsvpBtn = document.getElementById('editRsvpBtn');
+      const savedBadge = document.getElementById('savedBadge');
+      const pillOptions = Array.from(document.querySelectorAll('#attendanceGroup .pill-option'));
+
+      pillOptions.forEach((opt) => {
+        opt.addEventListener('click', () => {
+          pillOptions.forEach((p) => p.classList.remove('is-selected'));
+          opt.classList.add('is-selected');
+          const radio = opt.querySelector('input[type="radio"]');
+          if (radio) radio.checked = true;
+        });
+      });
+
+      function renderConfirmation(data) {
+        rsvpForm.style.display = 'none';
+        savedBadge.classList.add('is-visible');
+        confirmTitle.textContent = `Thank you, ${data.name}!`;
+        if (data.attendance === 'Joyfully Accept') {
+          confirmDetail.textContent =
+            `We can't wait to celebrate with you in Munnar! Recorded for ${data.count} guest${Number(data.count) > 1 ? 's' : ''} (${data.diet}).`;
+        } else {
+          confirmDetail.textContent =
+            `We will dearly miss your presence in the hills. Thank you for sending your warm wishes.`;
+        }
+        rsvpConfirmation.classList.add('is-visible');
+      }
+
+      function populateForm(data) {
+        document.getElementById('guestName').value = data.name || '';
+        document.getElementById('guestPhone').value = data.phone || '';
+        document.getElementById('guestCount').value = data.count || '1';
+        document.getElementById('guestDiet').value = data.diet || 'No Preference';
+        document.getElementById('guestMessage').value = data.message || '';
+        pillOptions.forEach((opt) => {
+          const radio = opt.querySelector('input[type="radio"]');
+          const match = radio && radio.value === data.attendance;
+          opt.classList.toggle('is-selected', Boolean(match));
+          if (radio) radio.checked = Boolean(match);
+        });
+      }
+
+      try {
+        const stored = JSON.parse(localStorage.getItem(RSVP_KEY) || 'null');
+        if (stored && stored.name) {
+          populateForm(stored);
+          renderConfirmation(stored);
+        }
+      } catch (err) {
+        // Ignore storage restrictions safely
+      }
+
+      rsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        rsvpError.classList.remove('is-visible');
+
+        const name = document.getElementById('guestName').value.trim();
+        const phone = document.getElementById('guestPhone').value.trim();
+        const checked = document.querySelector('input[name="attendance"]:checked');
+        const attendance = checked ? checked.value : 'Joyfully Accept';
+        const count = document.getElementById('guestCount').value;
+        const diet = document.getElementById('guestDiet').value;
+        const message = document.getElementById('guestMessage').value.trim();
+
+        if (!name || !phone) {
+          rsvpError.textContent = 'Please enter both your name and contact number.';
+          rsvpError.classList.add('is-visible');
+          return;
+        }
+
+        const payload = { name, phone, attendance, count, diet, message, savedAt: new Date().toISOString() };
+        try {
+          localStorage.setItem(RSVP_KEY, JSON.stringify(payload));
+        } catch (err) {
+          // Safe fallback if localStorage is blocked
+        }
+
+        renderConfirmation(payload);
+        showToast('RSVP confirmed & saved');
+      });
+
+      editRsvpBtn.addEventListener('click', () => {
+        rsvpConfirmation.classList.remove('is-visible');
+        rsvpForm.style.display = 'flex';
+      });
+    });
+  </script>
+</body>
+</html>

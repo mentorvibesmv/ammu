@@ -1,0 +1,2931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maya &amp; Vihaan — 28 November 2027 | The Courtyard, Goa</title>
+  <meta name="description" content="Together with our families, we invite you to celebrate the wedding of Maya & Vihaan on 28 November 2027 at The Courtyard, Goa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=La+Belle+Aurore&family=Special+Elite&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & PAPER PALETTE (MATCHING REFERENCE SCRAPBOOK SUITE)
+       ========================================================================== */
+    :root {
+      --paper-bg: #F6F0EC;
+      --paper-warm: #EFE5DF;
+      --paper-cream: #FAF6F3;
+      --crimson-ink: #8E2B38;
+      --crimson-deep: #6E1D28;
+      --crimson-soft: #B44D5A;
+      --blush-petal: #E9B9BD;
+      --blush-wash: #F3D9DB;
+      --blush-card: #F5E3E2;
+      --tape-beige: #EAE0D5;
+      --tape-blush: #EED5D5;
+      --typewriter-ink: #3E2D2C;
+      --typewriter-muted: #5C4645;
+      --sage-stem: #6E7E58;
+      --shadow-paper: 0 12px 28px rgba(82, 34, 40, 0.11);
+      --shadow-lift: 0 20px 42px rgba(82, 34, 40, 0.16);
+      --font-script: 'Alex Brush', cursive;
+      --font-hand: 'La Belle Aurore', cursive;
+      --font-typewriter: 'Special Elite', 'Courier Prime', monospace;
+      --font-mono: 'Courier Prime', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #E7DDD7;
+      color: var(--typewriter-ink);
+      font-size: 16px;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-typewriter);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(255, 250, 247, 0.7), transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(226, 206, 202, 0.55), transparent 60%),
+        #E4D8D1;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    /* Ambient floating petals canvas */
+    #petal-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    /* ==========================================================================
+       OPENING WAX-SEALED LETTER OVERLAY (DISMISSIBLE / AUTO-UNFOLDS)
+       ========================================================================== */
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background:
+        radial-gradient(circle at center, rgba(250, 245, 242, 0.96) 0%, rgba(236, 223, 218, 0.98) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+    }
+
+    .gate-overlay.is-opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-card {
+      width: min(440px, 94vw);
+      background: var(--paper-bg);
+      border-radius: 26px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      box-shadow:
+        0 26px 65px rgba(96, 33, 42, 0.18),
+        inset 0 0 0 1px rgba(142, 43, 56, 0.14);
+      position: relative;
+      overflow: hidden;
+      transform: translateY(0) scale(1);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gate-overlay.is-opened .gate-card {
+      transform: translateY(-28px) scale(0.96);
+    }
+
+    .gate-subtitle {
+      font-family: var(--font-typewriter);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--crimson-soft);
+      margin-bottom: 0.65rem;
+    }
+
+    .gate-names {
+      font-family: var(--font-script);
+      font-size: clamp(2.7rem, 8vw, 3.6rem);
+      color: var(--crimson-ink);
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+
+    .gate-date {
+      font-family: var(--font-hand);
+      font-size: 1.25rem;
+      color: var(--typewriter-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    .wax-seal-btn {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      background: radial-gradient(circle at 32% 28%, #B24453 0%, #8E2B38 58%, #681924 100%);
+      color: #FAF3F0;
+      box-shadow:
+        0 12px 24px rgba(110, 29, 40, 0.32),
+        inset 0 2px 5px rgba(255, 224, 228, 0.38),
+        inset 0 -4px 8px rgba(56, 11, 18, 0.45);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+    }
+
+    .wax-seal-btn::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(250, 236, 236, 0.42);
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.07) rotate(-3deg);
+      box-shadow:
+        0 16px 32px rgba(110, 29, 40, 0.4),
+        inset 0 2px 6px rgba(255, 224, 228, 0.5);
+    }
+
+    .wax-seal-monogram {
+      font-family: var(--font-hand);
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+
+    .gate-hint {
+      margin-top: 1.1rem;
+      font-size: 0.78rem;
+      color: var(--typewriter-muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ==========================================================================
+       MAIN COTTON-PAPER INVITATION SHEET
+       ========================================================================== */
+    .invitation-stage {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: clamp(0rem, 2.5vw, 2.2rem) clamp(0rem, 2vw, 1.2rem);
+    }
+
+    .paper-sheet {
+      width: 100%;
+      max-width: 780px;
+      background-color: var(--paper-bg);
+      /* Subtle tactile cotton paper fiber texture */
+      background-image:
+        radial-gradient(rgba(142, 43, 56, 0.03) 1px, transparent 0),
+        radial-gradient(rgba(120, 96, 86, 0.035) 1px, transparent 0),
+        linear-gradient(180deg, #F8F2EE 0%, #F5EEE9 48%, #F3EBE5 100%);
+      background-size: 26px 26px, 37px 37px, 100% 100%;
+      background-position: 0 0, 13px 17px, 0 0;
+      box-shadow:
+        0 24px 70px rgba(68, 34, 38, 0.14),
+        0 2px 10px rgba(68, 34, 38, 0.06);
+      position: relative;
+      overflow: hidden;
+      padding: 1.35rem clamp(1.1rem, 4.5vw, 3.2rem) 2.6rem;
+    }
+
+    @media (min-width: 680px) {
+      .paper-sheet {
+        border-radius: 18px;
+      }
+    }
+
+    /* Soft watercolor paper edge vignettes */
+    .paper-sheet::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 65px rgba(219, 198, 190, 0.35);
+      z-index: 2;
+    }
+
+    /* ==========================================================================
+       TOP HANDWRITTEN NAVIGATION BAR (MATCHING REFERENCE HEADER)
+       ========================================================================== */
+    .top-nav {
+      position: relative;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 610px;
+      margin: 0 auto 0.6rem;
+      padding: 0.25rem 0.4rem;
+      gap: 0.5rem;
+    }
+
+    .nav-link {
+      font-family: var(--font-hand);
+      font-size: clamp(1.08rem, 2.6vw, 1.32rem);
+      color: var(--typewriter-ink);
+      text-decoration: none;
+      position: relative;
+      padding: 0.2rem 0.35rem;
+      transition: color 0.28s ease, transform 0.28s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: 3px;
+      height: 1.5px;
+      background: var(--crimson-ink);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 2px;
+    }
+
+    .nav-link:hover {
+      color: var(--crimson-ink);
+      transform: translateY(-1px);
+    }
+
+    .nav-link:hover::after {
+      transform: scaleX(1);
+    }
+
+    .heart-monogram {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      width: 68px;
+      height: 58px;
+      text-decoration: none;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+      flex-shrink: 0;
+    }
+
+    .heart-monogram:hover {
+      transform: scale(1.08) rotate(-3deg);
+    }
+
+    .heart-monogram svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .heart-monogram span {
+      position: absolute;
+      font-family: var(--font-hand);
+      font-size: 1.02rem;
+      color: var(--crimson-ink);
+      letter-spacing: 0.01em;
+      top: 47%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       HERO SECTION: SATIN RIBBON BOW, COSMOS BLOSSOMS, POSTAGE STAMP & CALLIGRAPHY
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      padding: 2.2rem 0 2.5rem;
+      text-align: center;
+      z-index: 5;
+    }
+
+    /* Top-left burgundy satin ribbon bow + flowing tail */
+    .hero-ribbon {
+      position: absolute;
+      top: -18px;
+      left: -26px;
+      width: clamp(270px, 58vw, 465px);
+      pointer-events: none;
+      z-index: 6;
+      filter: drop-shadow(0 6px 10px rgba(95, 28, 37, 0.16));
+      animation: gentleSway 7s ease-in-out infinite alternate;
+      transform-origin: 24% 26%;
+    }
+
+    /* Left pink cosmos flowers */
+    .hero-cosmos-left {
+      position: absolute;
+      top: 78px;
+      left: -28px;
+      width: clamp(165px, 31vw, 245px);
+      pointer-events: none;
+      z-index: 4;
+      animation: floralBreathe 8s ease-in-out infinite alternate;
+      transform-origin: 15% 85%;
+    }
+
+    /* Right delicate baby's breath / pink blossom sprig */
+    .hero-sprig-right {
+      position: absolute;
+      top: 96px;
+      right: -24px;
+      width: clamp(145px, 28vw, 225px);
+      pointer-events: none;
+      z-index: 4;
+      animation: floralBreathe 9s ease-in-out infinite alternate-reverse;
+      transform-origin: 85% 85%;
+    }
+
+    /* Top-right scalloped heart postage stamp + wavy postmark */
+    .hero-stamp-wrap {
+      position: absolute;
+      top: 8px;
+      right: clamp(0px, 2vw, 18px);
+      width: clamp(82px, 15vw, 108px);
+      z-index: 7;
+      transform: rotate(-10deg);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+    }
+
+    .hero-stamp-wrap:hover {
+      transform: rotate(-4deg) scale(1.06);
+    }
+
+    /* Subtle watercolor heart wash behind ampersand */
+    .hero-heart-wash {
+      position: relative;
+      display: inline-block;
+      margin-top: 1.55rem;
+      padding: 0 0.5rem;
+    }
+
+    .hero-heart-wash::before {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-44%) rotate(-8deg);
+      width: 58px;
+      height: 52px;
+      background: radial-gradient(circle, rgba(235, 188, 193, 0.48) 0%, rgba(235, 188, 193, 0) 72%);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .couple-title {
+      font-family: var(--font-script);
+      font-size: clamp(3.3rem, 9.2vw, 5.15rem);
+      font-weight: 400;
+      color: var(--crimson-ink);
+      line-height: 1.05;
+      letter-spacing: 0.01em;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+      position: relative;
+      z-index: 8;
+    }
+
+    .couple-title .amp {
+      display: inline-block;
+      font-size: 0.94em;
+      margin: 0 0.12em;
+      transform: translateY(-2px);
+    }
+
+    .hero-tagline {
+      font-family: var(--font-hand);
+      font-size: clamp(1.22rem, 3vw, 1.55rem);
+      color: var(--typewriter-ink);
+      margin-top: -0.15rem;
+      letter-spacing: 0.01em;
+      position: relative;
+      z-index: 8;
+    }
+
+    .mini-heart-divider {
+      display: inline-block;
+      color: var(--crimson-ink);
+      font-size: 0.85rem;
+      margin: 0.15rem 0 0.35rem;
+      animation: heartbeat 2.8s ease-in-out infinite;
+    }
+
+    /* Washi tape date strip */
+    .date-tape-badge {
+      display: inline-block;
+      position: relative;
+      padding: 0.32rem 1.45rem;
+      background: linear-gradient(180deg, rgba(236, 224, 212, 0.88), rgba(229, 215, 201, 0.92));
+      box-shadow: 0 2px 6px rgba(92, 62, 54, 0.08);
+      transform: rotate(-0.6deg);
+      margin-top: 0.15rem;
+      z-index: 8;
+      clip-path: polygon(
+        1.5% 0%, 98.5% 1%, 100% 18%, 99% 38%, 100% 62%, 98.8% 85%, 99.6% 100%,
+        1.2% 99%, 0% 80%, 1.2% 55%, 0% 30%, 1% 12%
+      );
+      transition: transform 0.3s ease;
+    }
+
+    .date-tape-badge:hover {
+      transform: rotate(0deg) scale(1.03);
+    }
+
+    .date-tape-badge span {
+      font-family: var(--font-hand);
+      font-size: clamp(1.12rem, 2.7vw, 1.38rem);
+      color: var(--typewriter-ink);
+      letter-spacing: 0.02em;
+    }
+
+    /* Live discreet countdown pill under date */
+    .countdown-strip {
+      display: flex;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: 1.05rem;
+      position: relative;
+      z-index: 8;
+    }
+
+    .cd-unit {
+      background: rgba(250, 245, 241, 0.78);
+      border: 1px dashed rgba(142, 43, 56, 0.25);
+      border-radius: 12px;
+      padding: 0.32rem 0.62rem;
+      min-width: 54px;
+      text-align: center;
+      backdrop-filter: blur(2px);
+    }
+
+    .cd-num {
+      display: block;
+      font-family: var(--font-typewriter);
+      font-size: 0.95rem;
+      color: var(--crimson-ink);
+      line-height: 1.15;
+    }
+
+    .cd-lbl {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--typewriter-muted);
+    }
+
+    /* ==========================================================================
+       OUR STORY & OVERLAPPING POLAROIDS SECTION
+       ========================================================================== */
+    .story-section {
+      position: relative;
+      z-index: 7;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-items: center;
+      margin-top: 0.8rem;
+      padding: 0.5rem 0 1.4rem;
+    }
+
+    @media (min-width: 640px) {
+      .story-section {
+        grid-template-columns: 0.88fr 1.12fr;
+        gap: 1.25rem;
+        padding: 0.8rem 0.5rem 1.8rem;
+      }
+    }
+
+    .story-copy {
+      text-align: center;
+      position: relative;
+      padding: 0 0.5rem;
+    }
+
+    .heading-ribbon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: linear-gradient(180deg, rgba(244, 223, 223, 0.78), rgba(239, 212, 213, 0.65));
+      padding: 0.18rem 1.1rem;
+      border-radius: 18px;
+      transform: rotate(-1.5deg);
+      margin-bottom: 0.75rem;
+      box-shadow: 0 2px 8px rgba(142, 43, 56, 0.06);
+    }
+
+    .section-script-title {
+      font-family: var(--font-script);
+      font-size: clamp(2.15rem, 5.2vw, 2.85rem);
+      font-weight: 400;
+      color: var(--crimson-ink);
+      line-height: 1.08;
+    }
+
+    .hand-heart-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--crimson-ink);
+      flex-shrink: 0;
+    }
+
+    .story-paragraph {
+      font-family: var(--font-typewriter);
+      font-size: clamp(0.84rem, 2.05vw, 0.94rem);
+      line-height: 1.72;
+      color: var(--typewriter-ink);
+      max-width: 265px;
+      margin: 0 auto;
+    }
+
+    .story-heart-mark {
+      display: inline-block;
+      margin-top: 0.65rem;
+      color: var(--crimson-ink);
+      font-size: 0.95rem;
+    }
+
+    /* Overlapping Taped Polaroids */
+    .polaroids-cluster {
+      position: relative;
+      min-height: 265px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 0;
+    }
+
+    .polaroid-frame {
+      background: #FCF9F7;
+      padding: 10px 10px 30px;
+      border-radius: 3px;
+      box-shadow:
+        0 12px 26px rgba(66, 32, 36, 0.14),
+        0 2px 5px rgba(66, 32, 36, 0.08);
+      position: relative;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease, z-index 0s;
+      cursor: pointer;
+    }
+
+    .polaroid-frame:hover {
+      transform: translateY(-6px) rotate(0deg) scale(1.04) !important;
+      box-shadow: var(--shadow-lift);
+      z-index: 20 !important;
+    }
+
+    .polaroid-photo {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 1px;
+      background: #E8D8D3;
+    }
+
+    /* Main portrait polaroid */
+    .polaroid-main {
+      width: clamp(162px, 34vw, 198px);
+      transform: rotate(-4.5deg) translateX(-36px);
+      z-index: 10;
+    }
+
+    .polaroid-main .polaroid-photo-box {
+      aspect-ratio: 3 / 3.7;
+      overflow: hidden;
+    }
+
+    /* Secondary shadow-heart polaroid */
+    .polaroid-secondary {
+      width: clamp(148px, 31vw, 182px);
+      transform: rotate(5.5deg) translate(56px, 14px);
+      z-index: 9;
+      position: absolute;
+    }
+
+    .polaroid-secondary .polaroid-photo-box {
+      aspect-ratio: 1 / 1.02;
+      overflow: hidden;
+    }
+
+    /* Translucent washi tape pieces on polaroids */
+    .washi-tape {
+      position: absolute;
+      height: 18px;
+      background: rgba(235, 214, 211, 0.78);
+      box-shadow: 0 1px 3px rgba(80, 45, 45, 0.08);
+      pointer-events: none;
+      z-index: 12;
+      clip-path: polygon(2% 0%, 98% 2%, 100% 50%, 97% 98%, 1% 96%, 0% 48%);
+    }
+
+    .tape-top-center {
+      width: 64px;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-1deg);
+    }
+
+    .tape-top-right {
+      width: 58px;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(2deg);
+    }
+
+    /* Hand-drawn double-loop heart doodle on right */
+    .doodle-heart-right {
+      position: absolute;
+      right: -6px;
+      bottom: -36px;
+      width: 68px;
+      height: 68px;
+      pointer-events: none;
+      z-index: 11;
+    }
+
+    /* Left mid-page floral sprig */
+    .mid-sprig-left {
+      position: absolute;
+      left: -26px;
+      bottom: -82px;
+      width: clamp(120px, 23vw, 175px);
+      pointer-events: none;
+      z-index: 4;
+      animation: floralBreathe 8.5s ease-in-out infinite alternate;
+    }
+
+    /* ==========================================================================
+       THE CELEBRATIONS — 3 SCALLOPED RIBBON CARDS
+       ========================================================================== */
+    .celebrations-section {
+      position: relative;
+      z-index: 8;
+      padding: 1.5rem 0 2.1rem;
+      text-align: center;
+    }
+
+    .celebrations-header {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .spark-rays {
+      width: 24px;
+      height: 28px;
+      color: var(--crimson-ink);
+      flex-shrink: 0;
+    }
+
+    .events-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.55rem;
+      max-width: 670px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 620px) {
+      .events-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.05rem;
+      }
+    }
+
+    .scallop-card {
+      position: relative;
+      padding: 1.55rem 0.9rem 1.45rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      user-select: none;
+    }
+
+    .scallop-card:hover {
+      transform: translateY(-6px) scale(1.03);
+    }
+
+    .scallop-card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      filter: drop-shadow(0 8px 18px rgba(132, 54, 64, 0.08));
+      transition: filter 0.35s ease;
+    }
+
+    .scallop-card:hover .scallop-card-bg {
+      filter: drop-shadow(0 14px 26px rgba(132, 54, 64, 0.15));
+    }
+
+    .card-top-bow {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 78px;
+      height: 30px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .event-illustration {
+      position: relative;
+      z-index: 2;
+      width: 66px;
+      height: 62px;
+      margin-bottom: 0.35rem;
+      color: var(--crimson-ink);
+      transition: transform 0.35s ease;
+    }
+
+    .scallop-card:hover .event-illustration {
+      transform: scale(1.07);
+    }
+
+    .event-script-name {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-script);
+      font-size: 1.95rem;
+      color: var(--crimson-ink);
+      line-height: 1.1;
+      margin-bottom: 0.15rem;
+    }
+
+    .event-date-tag {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-typewriter);
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      color: var(--typewriter-ink);
+      text-transform: uppercase;
+    }
+
+    .event-tap-hint {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      color: var(--crimson-soft);
+      margin-top: 0.35rem;
+      opacity: 0.85;
+    }
+
+    /* ==========================================================================
+       THE VENUE SECTION — LEFT PHOTO + RIGHT COPY + PALM POSTAGE STAMP
+       ========================================================================== */
+    .venue-section {
+      position: relative;
+      z-index: 8;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.65rem;
+      align-items: center;
+      padding: 1.3rem 0 2.2rem;
+    }
+
+    @media (min-width: 640px) {
+      .venue-section {
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 1.5rem;
+      }
+    }
+
+    .venue-photo-card {
+      position: relative;
+      background: #FCF9F7;
+      padding: 9px;
+      border-radius: 3px;
+      box-shadow: var(--shadow-paper);
+      transform: rotate(-1.5deg);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .venue-photo-card:hover {
+      transform: rotate(0deg) translateY(-4px);
+    }
+
+    .venue-photo-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10.6;
+      object-fit: cover;
+      border-radius: 1px;
+    }
+
+    .tape-venue-left {
+      width: 66px;
+      top: -9px;
+      left: 16px;
+      transform: rotate(-14deg);
+      background: rgba(235, 207, 207, 0.82);
+    }
+
+    .venue-details {
+      text-align: center;
+      position: relative;
+      padding: 0 0.4rem;
+    }
+
+    .venue-subtitle {
+      font-family: var(--font-typewriter);
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--typewriter-ink);
+      margin-bottom: 0.55rem;
+    }
+
+    .venue-description {
+      font-family: var(--font-typewriter);
+      font-size: 0.84rem;
+      line-height: 1.68;
+      color: var(--typewriter-ink);
+      max-width: 245px;
+      margin: 0 auto 0.95rem;
+    }
+
+    .venue-map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-typewriter);
+      font-size: 0.74rem;
+      color: var(--crimson-ink);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--crimson-ink);
+      padding-bottom: 2px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .venue-map-link:hover {
+      opacity: 0.78;
+      transform: translateY(-1px);
+    }
+
+    /* Palm tree postage stamp on far right */
+    .palm-stamp {
+      position: absolute;
+      right: -10px;
+      top: 14px;
+      width: 68px;
+      transform: rotate(7deg);
+      transition: transform 0.35s ease;
+    }
+
+    .palm-stamp:hover {
+      transform: rotate(2deg) scale(1.07);
+    }
+
+    @media (max-width: 639px) {
+      .palm-stamp {
+        position: static;
+        margin: 0.9rem auto 0;
+        display: block;
+      }
+    }
+
+    /* ==========================================================================
+       GALLERY SESSION SECTION (DYNAMICALLY ADAPTS TO ANY NUMBER OF CELEBRATIONS)
+       ========================================================================== */
+    .gallery-session-section {
+      position: relative;
+      z-index: 8;
+      padding: 1.35rem 0 2.3rem;
+      text-align: center;
+    }
+
+    /* Delicate right-side floral sprig matching existing botanical illustrations */
+    .gallery-sprig-right {
+      position: absolute;
+      right: -28px;
+      top: 14px;
+      width: clamp(105px, 20vw, 152px);
+      pointer-events: none;
+      z-index: 3;
+      animation: floralBreathe 8.8s ease-in-out infinite alternate-reverse;
+    }
+
+    .gallery-session-header {
+      position: relative;
+      z-index: 6;
+      margin-bottom: 1.25rem;
+    }
+
+    .gallery-session-subtitle {
+      font-family: var(--font-typewriter);
+      font-size: clamp(0.8rem, 2vw, 0.9rem);
+      color: var(--typewriter-muted);
+      max-width: 360px;
+      margin: 0.1rem auto 0;
+      line-height: 1.62;
+    }
+
+    /* Dynamic Celebration Filter Pills (auto-populated from CELEBRATIONS_GALLERY_DATA) */
+    .gallery-tabs-bar {
+      position: relative;
+      z-index: 7;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.52rem;
+      margin: 0 auto 1.45rem;
+      max-width: 640px;
+      padding: 0 0.25rem;
+    }
+
+    .gallery-tab-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-typewriter);
+      font-size: 0.77rem;
+      color: var(--typewriter-ink);
+      background: rgba(250, 245, 241, 0.85);
+      border: 1px dashed rgba(142, 43, 56, 0.28);
+      border-radius: 999px;
+      padding: 0.42rem 0.95rem;
+      cursor: pointer;
+      transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.3s ease;
+    }
+
+    .gallery-tab-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--crimson-ink);
+      color: var(--crimson-ink);
+    }
+
+    .gallery-tab-pill.is-active {
+      background: var(--blush-card);
+      border-style: solid;
+      border-color: var(--crimson-ink);
+      color: var(--crimson-ink);
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(142, 43, 56, 0.12);
+    }
+
+    .gallery-tab-count {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      opacity: 0.78;
+    }
+
+    /* Celebration Chapter Banner (updates smoothly with selected celebration) */
+    .gallery-chapter-note {
+      position: relative;
+      z-index: 6;
+      max-width: 490px;
+      margin: 0 auto 1.35rem;
+      padding: 0.48rem 1.1rem;
+      background: linear-gradient(180deg, rgba(236, 224, 212, 0.65), rgba(229, 215, 201, 0.72));
+      clip-path: polygon(
+        1% 0%, 99% 1%, 100% 25%, 99.2% 55%, 100% 85%, 99% 100%,
+        1% 99%, 0% 75%, 0.8% 45%, 0% 18%
+      );
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .gallery-chapter-note.is-switching {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .gallery-chapter-title {
+      font-family: var(--font-hand);
+      font-size: 1.25rem;
+      color: var(--crimson-ink);
+      line-height: 1.15;
+    }
+
+    .gallery-chapter-desc {
+      font-family: var(--font-typewriter);
+      font-size: 0.76rem;
+      color: var(--typewriter-muted);
+      margin-top: 0.12rem;
+    }
+
+    /* Adaptive Scrapbook Polaroid Grid — auto-adjusts for 1, 2, 3, 4, or N items */
+    .gallery-dynamic-grid {
+      position: relative;
+      z-index: 7;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 148px), 1fr));
+      gap: 1.25rem 1.05rem;
+      max-width: 650px;
+      margin: 0 auto;
+      padding: 0.35rem 0.2rem;
+      transition: opacity 0.35s ease;
+    }
+
+    @media (min-width: 620px) {
+      .gallery-dynamic-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1.15rem 1rem;
+      }
+      /* When only 1 or 2 photos exist in a celebration, cap card width gracefully */
+      .gallery-dynamic-grid[data-count="1"] {
+        max-width: 240px;
+      }
+      .gallery-dynamic-grid[data-count="2"] {
+        max-width: 440px;
+      }
+    }
+
+    .gallery-polaroid-card {
+      background: #FCF9F7;
+      padding: 9px 9px 26px;
+      border-radius: 3px;
+      box-shadow:
+        0 10px 24px rgba(66, 32, 36, 0.12),
+        0 2px 5px rgba(66, 32, 36, 0.06);
+      position: relative;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(16px) rotate(var(--tilt, 0deg));
+      transition:
+        opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.45s ease;
+    }
+
+    .gallery-polaroid-card.is-revealed {
+      opacity: 1;
+      transform: translateY(0) rotate(var(--tilt, 0deg));
+    }
+
+    .gallery-polaroid-card:hover {
+      transform: translateY(-7px) rotate(0deg) scale(1.04) !important;
+      box-shadow: var(--shadow-lift);
+      z-index: 16;
+    }
+
+    .gallery-polaroid-card:focus-visible {
+      outline: 2px solid var(--crimson-ink);
+      outline-offset: 4px;
+    }
+
+    .gallery-tape {
+      position: absolute;
+      width: 52px;
+      height: 15px;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%) rotate(var(--tape-tilt, -1.5deg));
+      background: rgba(235, 214, 211, 0.84);
+      box-shadow: 0 1px 3px rgba(80, 45, 45, 0.08);
+      pointer-events: none;
+      z-index: 4;
+      clip-path: polygon(2% 0%, 98% 2%, 100% 50%, 97% 98%, 1% 96%, 0% 48%);
+    }
+
+    .gallery-polaroid-card:nth-child(even) .gallery-tape {
+      background: rgba(236, 224, 212, 0.88);
+    }
+
+    .gallery-photo-frame {
+      aspect-ratio: 4 / 4.7;
+      overflow: hidden;
+      border-radius: 1px;
+      background: #EADAD5;
+      position: relative;
+    }
+
+    .gallery-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gallery-polaroid-card:hover .gallery-photo-frame img {
+      transform: scale(1.07);
+    }
+
+    .gallery-badge-tag {
+      position: absolute;
+      bottom: 7px;
+      right: 7px;
+      background: rgba(250, 244, 240, 0.9);
+      color: var(--crimson-ink);
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.05em;
+      padding: 0.16rem 0.46rem;
+      border-radius: 999px;
+      border: 1px solid rgba(142, 43, 56, 0.18);
+      backdrop-filter: blur(3px);
+    }
+
+    .gallery-card-caption {
+      font-family: var(--font-hand);
+      font-size: 1.02rem;
+      color: var(--crimson-ink);
+      margin-top: 0.44rem;
+      line-height: 1.15;
+    }
+
+    .gallery-card-sub {
+      font-family: var(--font-mono);
+      font-size: 0.63rem;
+      color: var(--typewriter-muted);
+      margin-top: 0.12rem;
+    }
+
+    /* Lightbox modal elements */
+    .lightbox-polaroid-shell {
+      background: #FCF9F7;
+      padding: 12px 12px 32px;
+      border-radius: 4px;
+      box-shadow: 0 14px 30px rgba(66, 32, 36, 0.15);
+      margin: 0 auto 0.95rem;
+      max-width: 345px;
+    }
+
+    .lightbox-polaroid-shell img {
+      width: 100%;
+      aspect-ratio: 4 / 4.6;
+      object-fit: cover;
+      display: block;
+      border-radius: 2px;
+      transition: opacity 0.28s ease;
+    }
+
+    .lightbox-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin-top: 0.7rem;
+    }
+
+    .lightbox-nav-btn {
+      background: var(--blush-card);
+      border: 1px solid rgba(142, 43, 56, 0.25);
+      color: var(--crimson-ink);
+      border-radius: 999px;
+      padding: 0.42rem 0.95rem;
+      font-family: var(--font-typewriter);
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .lightbox-nav-btn:hover {
+      background: var(--blush-wash);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       OPEN BLUSH ENVELOPE RSVP SECTION (MATCHING BOTTOM OF REFERENCE)
+       ========================================================================== */
+    .rsvp-section {
+      position: relative;
+      z-index: 9;
+      padding: 2.3rem 0 1.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(500px, 95%);
+      margin: 0 auto;
+      padding-top: 54px;
+    }
+
+    /* Cosmos blossoms peeking out of left & right envelope corners */
+    .env-floral-left {
+      position: absolute;
+      left: -34px;
+      top: 8px;
+      width: clamp(128px, 26vw, 172px);
+      pointer-events: none;
+      z-index: 2;
+      animation: floralBreathe 7.5s ease-in-out infinite alternate;
+    }
+
+    .env-floral-right {
+      position: absolute;
+      right: -32px;
+      top: -4px;
+      width: clamp(135px, 27vw, 182px);
+      pointer-events: none;
+      z-index: 2;
+      animation: floralBreathe 8.2s ease-in-out infinite alternate-reverse;
+    }
+
+    /* Top triangular envelope flap pointing up */
+    .envelope-top-flap {
+      position: absolute;
+      top: 0;
+      left: 2%;
+      width: 96%;
+      height: 115px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Cream letter card rising out of the envelope */
+    .envelope-letter-card {
+      position: relative;
+      z-index: 3;
+      width: 88%;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #FCF8F5 0%, #F7EFEA 100%);
+      border-radius: 14px 14px 6px 6px;
+      padding: 1.55rem 1.25rem 3.35rem;
+      text-align: center;
+      box-shadow: 0 -4px 18px rgba(98, 40, 48, 0.07);
+      border: 1px solid rgba(222, 195, 193, 0.55);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .envelope-wrapper:hover .envelope-letter-card {
+      transform: translateY(-6px);
+    }
+
+    .rsvp-title {
+      font-family: var(--font-hand);
+      font-size: clamp(2.1rem, 5vw, 2.65rem);
+      color: var(--crimson-ink);
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.35rem;
+    }
+
+    .rsvp-prompt {
+      font-family: var(--font-typewriter);
+      font-size: clamp(0.78rem, 2vw, 0.88rem);
+      line-height: 1.65;
+      color: var(--typewriter-ink);
+      max-width: 280px;
+      margin: 0 auto 1.15rem;
+    }
+
+    .rsvp-prompt .inline-heart {
+      color: var(--crimson-ink);
+    }
+
+    .confirm-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: linear-gradient(180deg, #9C313F 0%, #862431 100%);
+      color: #FDF7F5;
+      font-family: var(--font-typewriter);
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+      border: none;
+      border-radius: 9px;
+      padding: 0.68rem 1.55rem;
+      cursor: pointer;
+      box-shadow:
+        0 6px 16px rgba(134, 36, 49, 0.28),
+        inset 0 1px 0 rgba(255, 224, 228, 0.28);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .confirm-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      background: linear-gradient(180deg, #A93746 0%, #8E2B38 100%);
+      box-shadow: 0 10px 22px rgba(134, 36, 49, 0.36);
+    }
+
+    .confirm-btn:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    /* Front folded blush pocket overlay of the envelope */
+    .envelope-front-pocket {
+      position: relative;
+      z-index: 4;
+      margin-top: -2.4rem;
+      width: 100%;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 16px rgba(136, 72, 80, 0.12));
+    }
+
+    /* ==========================================================================
+       FOOTER SIGNATURE (MINI RIBBON BOW + MAYA & VIHAAN)
+       ========================================================================== */
+    .sheet-footer {
+      position: relative;
+      z-index: 8;
+      text-align: center;
+      margin-top: 1.5rem;
+      padding-top: 0.4rem;
+    }
+
+    .footer-bow {
+      width: 48px;
+      height: 24px;
+      margin: 0 auto 0.15rem;
+      color: var(--crimson-ink);
+    }
+
+    .footer-signature {
+      font-family: var(--font-script);
+      font-size: 1.65rem;
+      color: var(--crimson-ink);
+      line-height: 1.1;
+    }
+
+    /* ==========================================================================
+       FLOATING SOUND & PETAL CONTROL PILL (DISCREET CORNER UTILITY)
+       ========================================================================== */
+    .ambient-controls {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 60;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .pill-control {
+      background: rgba(250, 244, 240, 0.92);
+      border: 1px solid rgba(142, 43, 56, 0.24);
+      color: var(--crimson-ink);
+      border-radius: 999px;
+      padding: 0.45rem 0.85rem;
+      font-family: var(--font-typewriter);
+      font-size: 0.72rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      box-shadow: 0 6px 18px rgba(72, 28, 34, 0.12);
+      backdrop-filter: blur(6px);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .pill-control:hover {
+      transform: translateY(-2px);
+      background: #FFFDFB;
+    }
+
+    /* ==========================================================================
+       MODALS (EVENT DETAILS & INTERACTIVE RSVP CARD)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(58, 25, 30, 0.48);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.1rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-paper {
+      width: min(460px, 95vw);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--paper-cream);
+      border-radius: 22px;
+      padding: 2rem 1.75rem 1.85rem;
+      position: relative;
+      box-shadow:
+        0 24px 60px rgba(58, 22, 27, 0.26),
+        inset 0 0 0 1px rgba(142, 43, 56, 0.16);
+      transform: translateY(18px) scale(0.97);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.is-open .modal-paper {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(142, 43, 56, 0.2);
+      background: rgba(245, 227, 226, 0.6);
+      color: var(--crimson-ink);
+      font-family: var(--font-mono);
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--blush-wash);
+      transform: rotate(90deg);
+    }
+
+    .modal-script-head {
+      font-family: var(--font-script);
+      font-size: 2.55rem;
+      color: var(--crimson-ink);
+      text-align: center;
+      line-height: 1.1;
+      margin-bottom: 0.25rem;
+    }
+
+    .modal-sub {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--typewriter-muted);
+      margin-bottom: 1.35rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+      text-align: left;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--crimson-ink);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      font-family: var(--font-typewriter);
+      font-size: 0.88rem;
+      color: var(--typewriter-ink);
+      background: #FFFDFB;
+      border: 1px solid rgba(142, 43, 56, 0.24);
+      border-radius: 12px;
+      padding: 0.65rem 0.85rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      border-color: var(--crimson-ink);
+      box-shadow: 0 0 0 3px rgba(142, 43, 56, 0.1);
+    }
+
+    .event-checks {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    .check-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.52rem 0.4rem;
+      border-radius: 12px;
+      border: 1px solid rgba(142, 43, 56, 0.24);
+      background: #FFFDFB;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-align: center;
+    }
+
+    .check-pill input {
+      accent-color: var(--crimson-ink);
+    }
+
+    .check-pill:has(input:checked) {
+      background: var(--blush-card);
+      border-color: var(--crimson-ink);
+      color: var(--crimson-ink);
+      font-weight: 700;
+    }
+
+    .rsvp-success-box {
+      text-align: center;
+      padding: 1rem 0.5rem;
+    }
+
+    .ics-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 1rem;
+      background: var(--blush-card);
+      color: var(--crimson-ink);
+      border: 1px solid rgba(142, 43, 56, 0.3);
+      border-radius: 10px;
+      padding: 0.58rem 1.15rem;
+      font-family: var(--font-typewriter);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .ics-btn:hover {
+      background: var(--blush-wash);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       SCROLL REVEAL & KEYFRAME MOTION
+       ========================================================================== */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes gentleSway {
+      0% { transform: rotate(-1deg) translateY(0px); }
+      100% { transform: rotate(1.6deg) translateY(3px); }
+    }
+
+    @keyframes floralBreathe {
+      0% { transform: rotate(-1.5deg) scale(1); }
+      100% { transform: rotate(2deg) scale(1.025); }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      18% { transform: scale(1.22); }
+      34% { transform: scale(1); }
+      48% { transform: scale(1.15); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item,
+      .gallery-polaroid-card {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient floating rose & cosmos petals -->
+  <canvas id="petal-canvas" aria-hidden="true"></canvas>
+
+  <!-- Opening Wax-Seal Envelope Gate -->
+  <div class="gate-overlay" id="gateOverlay" role="dialog" aria-modal="true" aria-label="Open Wedding Invitation">
+    <div class="gate-card">
+      <p class="gate-subtitle">With Love, Always &bull; 28.11.2027</p>
+      <h2 class="gate-names">Maya &amp; Vihaan</h2>
+      <p class="gate-date">The Courtyard, Goa</p>
+      <button class="wax-seal-btn" id="openInviteBtn" aria-label="Tap wax seal to open invitation">
+        <span class="wax-seal-monogram">M &hearts; V</span>
+      </button>
+      <p class="gate-hint">Tap the wax seal to unfold your invitation</p>
+    </div>
+  </div>
+
+  <!-- Main Scrapbook Paper Invitation Sheet -->
+  <main class="invitation-stage">
+    <article class="paper-sheet" id="invitationSheet">
+
+      <!-- TOP HANDWRITTEN NAVIGATION BAR -->
+      <header class="top-nav">
+        <a href="#our-story" class="nav-link">our story</a>
+        <a href="#celebrations" class="nav-link">events</a>
+        <a href="#top" class="heart-monogram" aria-label="Maya and Vihaan Monogram">
+          <svg viewBox="0 0 84 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M42 64C42 64 11 45.5 8.5 24.5C6.8 11.2 18.2 4.5 28.5 8.5C35.2 11.1 39.8 17.5 42 21.2C44.5 17.2 49.5 10.6 56.8 8.5C67.4 5.4 77.5 13.4 75.2 26.2C71.9 45.8 42 64 42 64Z" stroke="#8E2B38" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>M&hearts;V</span>
+        </a>
+        <a href="#venue" class="nav-link">travel</a>
+        <a href="#rsvp" class="nav-link">rsvp</a>
+      </header>
+
+      <!-- HERO SECTION -->
+      <section class="hero-section" id="top">
+        <!-- Burgundy Satin Ribbon Bow & Flowing Tail -->
+        <svg class="hero-ribbon" viewBox="0 0 520 210" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="satinDark" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6B1B27" />
+              <stop offset="45%" stop-color="#9A3644" />
+              <stop offset="72%" stop-color="#D48D96" />
+              <stop offset="100%" stop-color="#79202D" />
+            </linearGradient>
+            <linearGradient id="satinLight" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#832533" />
+              <stop offset="50%" stop-color="#C97984" />
+              <stop offset="100%" stop-color="#6E1C28" />
+            </linearGradient>
+          </defs>
+          <!-- Long flowing right ribbon tail -->
+          <path d="M128 54 C195 36, 268 74, 345 64 C395 57, 438 62, 472 72 C436 66, 392 63, 344 70 C266 80, 194 43, 128 59 Z" fill="url(#satinDark)" />
+          <!-- Left flowing tail -->
+          <path d="M116 58 C88 92, 62 135, 36 178 C43 181, 48 180, 52 174 C76 134, 98 96, 123 62 Z" fill="url(#satinLight)" />
+          <!-- Second draped tail -->
+          <path d="M122 61 C104 104, 88 148, 76 192 C83 193, 88 190, 91 183 C102 144, 115 103, 129 63 Z" fill="url(#satinDark)" />
+          <!-- Left upper loop -->
+          <path d="M118 52 C74 16, 22 14, 24 44 C26 68, 78 65, 117 56 Z" fill="url(#satinLight)" stroke="#681A25" stroke-width="0.8" />
+          <path d="M114 52 C78 26, 38 26, 38 43 C38 56, 77 56, 113 54 Z" fill="#5D1621" opacity="0.45" />
+          <!-- Right upper loop -->
+          <path d="M127 52 C168 24, 224 26, 222 48 C220 68, 166 63, 127 56 Z" fill="url(#satinDark)" stroke="#681A25" stroke-width="0.8" />
+          <path d="M131 52 C166 32, 206 34, 205 47 C204 57, 165 56, 131 54 Z" fill="#5D1621" opacity="0.42" />
+          <!-- Center satin knot -->
+          <rect x="113" y="46" width="19" height="16" rx="6" transform="rotate(-6 122 54)" fill="url(#satinLight)" stroke="#631823" stroke-width="0.9" />
+        </svg>
+
+        <!-- Top-right Scalloped Postage Stamp with Heart & Postmark Waves -->
+        <div class="hero-stamp-wrap" id="heroStamp" title="Sealed with love — Goa, India">
+          <svg viewBox="0 0 130 112" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Wavy postmark lines -->
+            <path d="M4 66 Q16 58 28 66 T52 66" stroke="#7D6968" stroke-width="1.4" stroke-linecap="round" fill="none" />
+            <path d="M2 75 Q14 67 26 75 T50 75" stroke="#7D6968" stroke-width="1.4" stroke-linecap="round" fill="none" />
+            <path d="M5 84 Q17 76 29 84 T53 84" stroke="#7D6968" stroke-width="1.4" stroke-linecap="round" fill="none" />
+            <!-- Scalloped postage stamp body -->
+            <g transform="translate(34, 8)">
+              <rect x="4" y="4" width="76" height="84" rx="4" fill="#FAF4F0" stroke="#DFC7C4" stroke-width="2" stroke-dasharray="3 3" />
+              <rect x="11" y="11" width="62" height="70" fill="#F2D9DA" />
+              <!-- Painted watercolor heart -->
+              <path d="M42 63 C42 63 23 50 23 36.5 C23 29.5 28.5 25 34.5 25 C38.5 25 41 27.5 42 30 C43 27.5 45.5 25 49.5 25 C55.5 25 61 29.5 61 36.5 C61 50 42 63 42 63 Z" fill="#B54956" />
+              <path d="M31 31 C28 33 27 37 28 41" stroke="#E49AA3" stroke-width="2" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Left Pink Cosmos Blossoms -->
+        <svg class="hero-cosmos-left" viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M24 310 C42 245, 65 185, 86 125" stroke="#6E7E58" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M34 295 C72 240, 118 195, 165 155" stroke="#7A8B63" stroke-width="2" stroke-linecap="round" />
+          <path d="M18 280 C25 225, 36 175, 48 135" stroke="#6E7E58" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M62 215 L44 202 M62 215 L82 206 M74 190 L56 178 M112 195 L98 180 M112 195 L130 192 M142 174 L132 158 M142 174 L160 176" stroke="#6E7E58" stroke-width="1.6" stroke-linecap="round" />
+          <g transform="translate(52, 118) rotate(-14)">
+            <ellipse cx="0" cy="-24" rx="12" ry="22" fill="#E8ABB3" />
+            <ellipse cx="22" cy="-8" rx="12" ry="22" transform="rotate(72 22 -8)" fill="#E29DA6" />
+            <ellipse cx="14" cy="20" rx="12" ry="22" transform="rotate(144 14 20)" fill="#E8ABB3" />
+            <ellipse cx="-14" cy="20" rx="12" ry="22" transform="rotate(216 -14 20)" fill="#DF959F" />
+            <ellipse cx="-22" cy="-8" rx="12" ry="22" transform="rotate(288 -22 -8)" fill="#E9B2B9" />
+            <circle cx="0" cy="0" r="8" fill="#B95D48" />
+            <circle cx="-2" cy="-2" r="4" fill="#E5B769" />
+          </g>
+          <g transform="translate(152, 138) rotate(12)">
+            <ellipse cx="0" cy="-27" rx="13" ry="24" fill="#ECC0C5" />
+            <ellipse cx="25" cy="-9" rx="13" ry="24" transform="rotate(72 25 -9)" fill="#E4A4AC" />
+            <ellipse cx="16" cy="22" rx="13" ry="24" transform="rotate(144 16 22)" fill="#ECC0C5" />
+            <ellipse cx="-16" cy="22" rx="13" ry="24" transform="rotate(216 -16 22)" fill="#DF98A2" />
+            <ellipse cx="-25" cy="-9" rx="13" ry="24" transform="rotate(288 -25 -9)" fill="#EBB7BE" />
+            <circle cx="0" cy="0" r="8.5" fill="#A64B3B" />
+            <circle cx="1" cy="-1" r="4.5" fill="#E6B96B" />
+          </g>
+          <g transform="translate(76, 198) rotate(-6)">
+            <ellipse cx="0" cy="-26" rx="13" ry="23" fill="#E49EA8" />
+            <ellipse cx="24" cy="-8" rx="13" ry="23" transform="rotate(72 24 -8)" fill="#DC8F9B" />
+            <ellipse cx="15" cy="21" rx="13" ry="23" transform="rotate(144 15 21)" fill="#E6A6AF" />
+            <ellipse cx="-15" cy="21" rx="13" ry="23" transform="rotate(216 -15 21)" fill="#D98B97" />
+            <ellipse cx="-24" cy="-8" rx="13" ry="23" transform="rotate(288 -24 -8)" fill="#E8ACB4" />
+            <circle cx="0" cy="0" r="9" fill="#9E4234" />
+            <circle cx="-1" cy="-1" r="4.5" fill="#E6B96B" />
+          </g>
+        </svg>
+
+        <!-- Right Delicate Baby's Breath / Blossom Sprig -->
+        <svg class="hero-sprig-right" viewBox="0 0 220 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M195 330 C186 245, 168 165, 138 78" stroke="#6F7F5B" stroke-width="2" stroke-linecap="round" />
+          <path d="M174 220 C138 190, 96 175, 48 168" stroke="#7A8B64" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M162 162 C125 135, 92 118, 56 105" stroke="#7A8B64" stroke-width="1.5" stroke-linecap="round" />
+          <path d="M150 112 C172 86, 188 64, 202 42" stroke="#7A8B64" stroke-width="1.4" stroke-linecap="round" />
+          <g fill="#E7A7B0">
+            <circle cx="138" cy="76" r="7" />
+            <circle cx="122" cy="96" r="6" />
+            <circle cx="94" cy="118" r="7.5" />
+            <circle cx="64" cy="108" r="6.5" />
+            <circle cx="48" cy="168" r="7" />
+            <circle cx="82" cy="174" r="6.5" />
+            <circle cx="114" cy="184" r="6" />
+            <circle cx="164" cy="134" r="7" />
+            <circle cx="196" cy="52" r="6.5" />
+            <circle cx="182" cy="94" r="6" />
+            <circle cx="146" cy="212" r="6.5" />
+          </g>
+          <g fill="#9E3B48">
+            <circle cx="138" cy="76" r="2.2" />
+            <circle cx="94" cy="118" r="2.2" />
+            <circle cx="48" cy="168" r="2" />
+            <circle cx="164" cy="134" r="2.2" />
+            <circle cx="196" cy="52" r="2" />
+          </g>
+        </svg>
+
+        <!-- Couple Calligraphy Title -->
+        <div class="hero-heart-wash reveal-item is-visible">
+          <h1 class="couple-title">Maya <span class="amp">&amp;</span> Vihaan</h1>
+        </div>
+        <p class="hero-tagline reveal-item is-visible">With love, always</p>
+        <div class="mini-heart-divider" aria-hidden="true">&hearts;</div>
+        <br />
+        <div class="date-tape-badge reveal-item is-visible">
+          <span>28 November 2027</span>
+        </div>
+
+        <!-- Subtle Scrapbook Countdown -->
+        <div class="countdown-strip reveal-item is-visible" id="countdownStrip" aria-label="Countdown to the wedding">
+          <div class="cd-unit"><span class="cd-num" id="cdDays">362</span><span class="cd-lbl">Days</span></div>
+          <div class="cd-unit"><span class="cd-num" id="cdHours">14</span><span class="cd-lbl">Hrs</span></div>
+          <div class="cd-unit"><span class="cd-num" id="cdMins">28</span><span class="cd-lbl">Min</span></div>
+          <div class="cd-unit"><span class="cd-num" id="cdSecs">45</span><span class="cd-lbl">Sec</span></div>
+        </div>
+      </section>
+
+      <!-- OUR STORY & OVERLAPPING POLAROIDS SECTION -->
+      <section class="story-section reveal-item" id="our-story">
+        <div class="story-copy">
+          <div class="heading-ribbon-pill">
+            <h2 class="section-script-title">Our Story</h2>
+            <svg class="hand-heart-icon" viewBox="0 0 28 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M14 23C14 23 3.5 16 2.5 8.5C1.8 4 5.8 1.5 9.4 3C11.7 4 13.2 6.2 14 7.5C14.8 6.1 16.5 3.8 19 3C22.7 1.8 26.2 4.6 25.4 9C24.2 16 14 23 14 23Z" stroke="#8E2B38" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <p class="story-paragraph">
+            It began with a conversation, turned into a friendship, and somehow, we just never looked back.
+          </p>
+          <span class="story-heart-mark" aria-hidden="true">&#9825;</span>
+        </div>
+
+        <div class="polaroids-cluster">
+          <!-- Main Couple Portrait Polaroid -->
+          <figure class="polaroid-frame polaroid-main" title="Maya & Vihaan — Golden Hour">
+            <div class="washi-tape tape-top-center"></div>
+            <div class="polaroid-photo-box">
+              <img
+                class="polaroid-photo"
+                src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=85"
+                alt="Maya and Vihaan smiling warmly at each other"
+                loading="lazy"
+              />
+            </div>
+          </figure>
+
+          <!-- Overlapping Secondary Shadow-Heart Polaroid -->
+          <figure class="polaroid-frame polaroid-secondary" title="Hands forming a heart at sunset">
+            <div class="washi-tape tape-top-right"></div>
+            <div class="polaroid-photo-box">
+              <img
+                class="polaroid-photo"
+                src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=640&q=85"
+                alt="Couple silhouette forming a heart with their hands at golden hour"
+                loading="lazy"
+              />
+            </div>
+          </figure>
+
+          <!-- Hand-drawn double-loop heart doodle -->
+          <svg class="doodle-heart-right" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M36 68 C36 68 10 47 11 26 C12 13 24 9 33 17 C37 21 39 26 40 28 C42 23 47 13 57 12 C67 11 73 21 68 34 C62 49 36 68 36 68 Z" stroke="#8E2B38" stroke-width="1.65" stroke-linecap="round" />
+            <path d="M38 64 C38 64 15 45 16 27 C17 16 27 13 35 20" stroke="#8E2B38" stroke-width="1.15" stroke-linecap="round" opacity="0.7" />
+          </svg>
+        </div>
+
+        <!-- Left floral sprig between Story & Celebrations -->
+        <svg class="mid-sprig-left" viewBox="0 0 180 240" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M18 232 C26 165, 42 105, 68 42" stroke="#6E7E58" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M34 155 C66 135, 96 125, 126 122" stroke="#7A8B64" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M48 104 C76 86, 102 74, 126 66" stroke="#7A8B64" stroke-width="1.4" stroke-linecap="round" />
+          <g fill="#E6A5AE">
+            <circle cx="68" cy="42" r="7" />
+            <circle cx="94" cy="76" r="6.5" />
+            <circle cx="126" cy="66" r="6" />
+            <circle cx="102" cy="124" r="7" />
+            <circle cx="68" cy="138" r="6" />
+            <circle cx="38" cy="96" r="6.5" />
+          </g>
+          <g fill="#9A3644">
+            <circle cx="68" cy="42" r="2" />
+            <circle cx="94" cy="76" r="2" />
+            <circle cx="102" cy="124" r="2" />
+          </g>
+        </svg>
+      </section>
+
+      <!-- THE CELEBRATIONS SECTION -->
+      <section class="celebrations-section reveal-item" id="celebrations">
+        <div class="celebrations-header">
+          <svg class="spark-rays" viewBox="0 0 28 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M22 8 L12 4 M21 16 L8 16 M22 24 L12 28" stroke="#8E2B38" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+          <h2 class="section-script-title">The Celebrations</h2>
+          <svg class="spark-rays" viewBox="0 0 28 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M6 8 L16 4 M7 16 L20 16 M6 24 L16 28" stroke="#8E2B38" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="events-grid">
+          <!-- CARD 1: MEHENDI -->
+          <div class="scallop-card" role="button" tabindex="0" data-event="mehendi" aria-label="View Mehendi event details">
+            <svg class="scallop-card-bg" viewBox="0 0 240 215" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M58 18 C75 8, 102 10, 120 16 C138 10, 165 8, 182 18 C206 24, 224 44, 222 68 C232 88, 232 126, 222 146 C224 170, 206 190, 182 196 C165 206, 138 204, 120 198 C102 204, 75 206, 58 196 C34 190, 16 170, 18 146 C8 126, 8 88, 18 68 C16 44, 34 24, 58 18 Z" fill="#F5E3E2" stroke="#E2B9BC" stroke-width="1.5" />
+            </svg>
+            <svg class="card-top-bow" viewBox="0 0 90 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M45 14 C34 4, 16 5, 18 14 C20 21, 35 19, 45 14 Z" stroke="#8E2B38" stroke-width="1.4" fill="#FAF2F0" />
+              <path d="M45 14 C56 4, 74 5, 72 14 C70 21, 55 19, 45 14 Z" stroke="#8E2B38" stroke-width="1.4" fill="#FAF2F0" />
+              <path d="M42 15 C34 22, 24 28, 14 32 M48 15 C56 22, 66 28, 76 32" stroke="#8E2B38" stroke-width="1.35" stroke-linecap="round" />
+              <circle cx="45" cy="14" r="2.6" fill="#8E2B38" />
+            </svg>
+            <svg class="event-illustration" viewBox="0 0 80 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M22 66 L22 44 L17 31 C16.5 29 18.5 28 19.5 30 L23 39 L23 23 C23 21 25.5 21 25.5 23 L26 38 L28 21 C28 19 30.5 19 30.5 21 L30 38 L33 24 C33 22 35.5 22.5 35 24.5 L33.5 41 L37 35 C38 33.5 40 34.5 39 36.5 L34 48 L34 66" stroke="#8E2B38" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="28" cy="48" r="4.5" stroke="#8E2B38" stroke-width="1.1" />
+              <circle cx="28" cy="48" r="1.5" fill="#8E2B38" />
+              <path d="M23 57 Q28 54 33 57 M23 61 Q28 58 33 61" stroke="#8E2B38" stroke-width="1.1" />
+              <path d="M58 66 L58 44 L63 31 C63.5 29 61.5 28 60.5 30 L57 39 L57 23 C57 21 54.5 21 54.5 23 L54 38 L52 21 C52 19 49.5 19 49.5 21 L50 38 L47 24 C47 22 44.5 22.5 45 24.5 L46.5 41 L43 35 C42 33.5 40 34.5 41 36.5 L46 48 L46 66" stroke="#8E2B38" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="52" cy="48" r="4.5" stroke="#8E2B38" stroke-width="1.1" />
+              <circle cx="52" cy="48" r="1.5" fill="#8E2B38" />
+              <path d="M47 57 Q52 54 57 57 M47 61 Q52 58 57 61" stroke="#8E2B38" stroke-width="1.1" />
+            </svg>
+            <h3 class="event-script-name">Mehendi</h3>
+            <p class="event-date-tag">26 NOV</p>
+            <span class="event-tap-hint">4:00 PM &bull; Tap for details</span>
+          </div>
+
+          <!-- CARD 2: SANGEET -->
+          <div class="scallop-card" role="button" tabindex="0" data-event="sangeet" aria-label="View Sangeet event details">
+            <svg class="scallop-card-bg" viewBox="0 0 240 215" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M58 18 C75 8, 102 10, 120 16 C138 10, 165 8, 182 18 C206 24, 224 44, 222 68 C232 88, 232 126, 222 146 C224 170, 206 190, 182 196 C165 206, 138 204, 120 198 C102 204, 75 206, 58 196 C34 190, 16 170, 18 146 C8 126, 8 88, 18 68 C16 44, 34 24, 58 18 Z" fill="#F5E3E2" stroke="#E2B9BC" stroke-width="1.5" />
+            </svg>
+            <svg class="card-top-bow" viewBox="0 0 90 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M45 14 C34 4, 16 5, 18 14 C20 21, 35 19, 45 14 Z" stroke="#8E2B38" stroke-width="1.4" fill="#FAF2F0" />
+              <path d="M45 14 C56 4, 74 5, 72 14 C70 21, 55 19, 45 14 Z" stroke="#8E2B38" stroke-width="1.4" fill="#FAF2F0" />
+              <path d="M42 15 C34 22, 24 28, 14 32 M48 15 C56 22, 66 28, 76 32" stroke="#8E2B38" stroke-width="1.35" stroke-linecap="round" />
+              <circle cx="45" cy="14" r="2.6" fill="#8E2B38" />
+            </svg>
+            <svg class="event-illustration" viewBox="0 0 80 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <line x1="40" y1="6" x2="40" y2="18" stroke="#8E2B38" stroke-width="1.4" />
+              <circle cx="40" cy="40" r="21" stroke="#8E2B38" stroke-width="1.5" fill="#FAF1F0" />
+              <ellipse cx="40" cy="40" rx="13" ry="21" stroke="#8E2B38" stroke-width="1.1" />
+              <ellipse cx="40" cy="40" rx="5.5" ry="21" stroke="#8E2B38" stroke-width="1.1" />
+              <line x1="19" y1="40" x2="61" y2="40" stroke="#8E2B38" stroke-width="1.1" />
+              <path d="M22 30 Q40 34 58 30 M22 50 Q40 46 58 50" stroke="#8E2B38" stroke-width="1.1" />
+              <path d="M13 25 L14.5 28.5 L18 30 L14.5 31.5 L13 35 L11.5 31.5 L8 30 L11.5 28.5 Z" stroke="#8E2B38" stroke-width="1" />
+              <path d="M67 48 L68 50.5 L70.5 51.5 L68 52.5 L67 55 L66 52.5 L63.5 51.5 L66 50.5 Z" stroke="#8E2B38" stroke-width="1" />
+            </svg>
+            <h3 class="event-script-name">Sangeet</h3>
+            <p class="event-date-tag">27 NOV</p>
+            <span class="event-tap-hint">7:30 PM &bull; Tap for details</span>
+          </div>
+
+          <!-- CARD 3: THE WEDDING -->
+          <div class="scallop-card" role="button" tabindex="0" data-event="wedding" aria-label="View The Wedding event details">
+            <svg class="scallop-card-bg" viewBox="0 0 240 215" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M58 18 C75 8, 102 10, 120 16 C138 10, 165 8, 182 18 C206 24, 224 44, 222 68 C232 88, 232 126, 222 146 C224 170, 206 190, 182 196 C165 206, 138 204, 120 198 C102 204, 75 206, 58 196 C34 190, 16 170, 18 146 C8 126, 8 88, 18 68 C16 44, 34 24, 58 18 Z" fill="#F5E3E2" stroke="#E2B9BC" stroke-width="1.5" />
+            </svg>
+            <svg class="card-top-bow" viewBox="0 0 90 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M45 14 C34 4, 16 5, 18 14 C20 21, 35 19, 45 14 Z" stroke="#8E2B38" stroke-width="1.4" fill="#FAF2F0" />
+              <path d="M45 14 C56 4, 74 5, 72 14 C70 21, 55 19, 45 14 Z" stroke="#8E2B38" stroke-width="1.4" fill="#FAF2F0" />
+              <path d="M42 15 C34 22, 24 28, 14 32 M48 15 C56 22, 66 28, 76 32" stroke="#8E2B38" stroke-width="1.35" stroke-linecap="round" />
+              <circle cx="45" cy="14" r="2.6" fill="#8E2B38" />
+            </svg>
+            <svg class="event-illustration" viewBox="0 0 84 76" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M42 12 L14 25 L70 25 Z" stroke="#8E2B38" stroke-width="1.4" fill="#FAF1F0" stroke-linejoin="round" />
+              <path d="M14 25 Q23 30 32 25 Q42 30 52 25 Q61 30 70 25" stroke="#8E2B38" stroke-width="1.3" />
+              <line x1="20" y1="26" x2="20" y2="64" stroke="#8E2B38" stroke-width="1.4" />
+              <line x1="64" y1="26" x2="64" y2="64" stroke="#8E2B38" stroke-width="1.4" />
+              <path d="M20 26 Q28 38 20 46 Q27 54 20 64" stroke="#8E2B38" stroke-width="1.2" />
+              <path d="M64 26 Q56 38 64 46 Q57 54 64 64" stroke="#8E2B38" stroke-width="1.2" />
+              <path d="M32 26 Q42 36 52 26" stroke="#8E2B38" stroke-width="1.2" />
+              <line x1="13" y1="64" x2="71" y2="64" stroke="#8E2B38" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <h3 class="event-script-name">The Wedding</h3>
+            <p class="event-date-tag">28 NOV</p>
+            <span class="event-tap-hint">5:30 PM &bull; Tap for details</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- THE VENUE SECTION -->
+      <section class="venue-section reveal-item" id="venue">
+        <div class="venue-photo-card">
+          <div class="washi-tape tape-venue-left"></div>
+          <img
+            src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=85"
+            alt="Fairy-lit outdoor courtyard garden wedding reception setup"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="venue-details">
+          <div class="heading-ribbon-pill">
+            <h2 class="section-script-title">The Venue</h2>
+            <svg class="hand-heart-icon" viewBox="0 0 28 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M14 23C14 23 3.5 16 2.5 8.5C1.8 4 5.8 1.5 9.4 3C11.7 4 13.2 6.2 14 7.5C14.8 6.1 16.5 3.8 19 3C22.7 1.8 26.2 4.6 25.4 9C24.2 16 14 23 14 23Z" stroke="#8E2B38" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <p class="venue-subtitle">The Courtyard, Goa</p>
+          <p class="venue-description">
+            A cozy garden by the sea, where we'll say "I do" with our favourite people around.
+          </p>
+          <a
+            class="venue-map-link"
+            href="https://www.google.com/maps/search/?api=1&query=The+Courtyard+Goa+India"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Open Directions &amp; Travel Guide &rarr;</span>
+          </a>
+
+          <!-- Vintage Palm Tree Postage Stamp -->
+          <div class="palm-stamp" title="Goa Coastal Postmark">
+            <svg viewBox="0 0 86 98" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="80" height="92" rx="4" fill="#FAF4F0" stroke="#DFC7C4" stroke-width="2" stroke-dasharray="3 3" />
+              <rect x="10" y="10" width="66" height="78" fill="#EFE4D6" />
+              <path d="M10 66 Q43 62 76 66 L76 88 L10 88 Z" fill="#D5C4A9" />
+              <path d="M10 62 Q43 59 76 62 L76 66 Q43 63 10 66 Z" fill="#9BB5AE" />
+              <path d="M43 72 Q40 52 44 34" stroke="#7A5B47" stroke-width="3" stroke-linecap="round" />
+              <path d="M44 34 C32 26, 22 30, 18 38" stroke="#687C52" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M44 34 C34 20, 24 20, 18 24" stroke="#788D60" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M44 34 C55 24, 66 28, 70 36" stroke="#687C52" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M44 34 C54 19, 64 19, 69 24" stroke="#788D60" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M44 34 C43 22, 46 16, 49 14" stroke="#687C52" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           GALLERY SESSION SECTION (PLACED BETWEEN VENUE AND RSVP)
+           Dynamically renders celebration tabs & polaroid frames from
+           CELEBRATIONS_GALLERY_DATA so any number of celebrations or photos
+           can be added, edited, or removed automatically.
+           ====================================================================== -->
+      <section class="gallery-session-section reveal-item" id="gallery-session" aria-labelledby="gallerySessionHeading">
+        <!-- Decorative botanical sprig matching sheet aesthetics -->
+        <svg class="gallery-sprig-right" viewBox="0 0 180 230" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M158 220 C148 158, 132 102, 108 42" stroke="#6E7E58" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M140 150 C110 130, 82 122, 52 118" stroke="#7A8B64" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M126 102 C98 84, 74 72, 48 64" stroke="#7A8B64" stroke-width="1.4" stroke-linecap="round" />
+          <g fill="#E6A5AE">
+            <circle cx="108" cy="42" r="7" />
+            <circle cx="82" cy="74" r="6.5" />
+            <circle cx="48" cy="64" r="6" />
+            <circle cx="74" cy="120" r="7" />
+            <circle cx="110" cy="134" r="6" />
+            <circle cx="138" cy="94" r="6.5" />
+          </g>
+          <g fill="#9A3644">
+            <circle cx="108" cy="42" r="2" />
+            <circle cx="82" cy="74" r="2" />
+            <circle cx="74" cy="120" r="2" />
+          </g>
+        </svg>
+
+        <div class="gallery-session-header">
+          <div class="heading-ribbon-pill">
+            <h2 class="section-script-title" id="gallerySessionHeading">Gallery Session</h2>
+            <svg class="hand-heart-icon" viewBox="0 0 28 26" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M14 23C14 23 3.5 16 2.5 8.5C1.8 4 5.8 1.5 9.4 3C11.7 4 13.2 6.2 14 7.5C14.8 6.1 16.5 3.8 19 3C22.7 1.8 26.2 4.6 25.4 9C24.2 16 14 23 14 23Z" stroke="#8E2B38" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <p class="gallery-session-subtitle">
+            Little keepsakes and sun-drenched moments from each chapter of our celebrations.
+          </p>
+        </div>
+
+        <!-- Dynamically generated celebration selector tabs -->
+        <div class="gallery-tabs-bar" id="galleryTabsBar" role="tablist" aria-label="Celebration photo chapters"></div>
+
+        <!-- Dynamically updated celebration chapter banner -->
+        <div class="gallery-chapter-note" id="galleryChapterNote">
+          <p class="gallery-chapter-title" id="galleryChapterTitle"></p>
+          <p class="gallery-chapter-desc" id="galleryChapterDesc"></p>
+        </div>
+
+        <!-- Dynamically rendered Polaroid scrapbook grid -->
+        <div class="gallery-dynamic-grid" id="galleryDynamicGrid" role="tabpanel"></div>
+      </section>
+
+      <!-- OPEN BLUSH ENVELOPE RSVP SECTION -->
+      <section class="rsvp-section reveal-item" id="rsvp">
+        <div class="envelope-wrapper">
+          <!-- Peeking Left Cosmos Florals -->
+          <svg class="env-floral-left" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M125 162 C95 125, 68 88, 36 45" stroke="#6E7E58" stroke-width="2" stroke-linecap="round" />
+            <path d="M135 165 C115 118, 102 78, 92 32" stroke="#7A8B64" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M115 166 C76 142, 45 122, 16 105" stroke="#6E7E58" stroke-width="1.7" stroke-linecap="round" />
+            <g transform="translate(88, 48) rotate(-15)">
+              <ellipse cx="0" cy="-18" rx="9" ry="16" fill="#E8ABB3" />
+              <ellipse cx="17" cy="-6" rx="9" ry="16" transform="rotate(72 17 -6)" fill="#DF959F" />
+              <ellipse cx="11" cy="14" rx="9" ry="16" transform="rotate(144 11 14)" fill="#E8ABB3" />
+              <ellipse cx="-11" cy="14" rx="9" ry="16" transform="rotate(216 -11 14)" fill="#DC8E99" />
+              <ellipse cx="-17" cy="-6" rx="9" ry="16" transform="rotate(288 -17 -6)" fill="#EBB4BB" />
+              <circle cx="0" cy="0" r="6" fill="#A54839" />
+            </g>
+            <g transform="translate(46, 98) rotate(12)">
+              <ellipse cx="0" cy="-16" rx="8" ry="14" fill="#ECC0C5" />
+              <ellipse cx="15" cy="-5" rx="8" ry="14" transform="rotate(72 15 -5)" fill="#E29DA6" />
+              <ellipse cx="9" cy="13" rx="8" ry="14" transform="rotate(144 9 13)" fill="#ECC0C5" />
+              <ellipse cx="-9" cy="13" rx="8" ry="14" transform="rotate(216 -9 13)" fill="#DF959F" />
+              <ellipse cx="-15" cy="-5" rx="8" ry="14" transform="rotate(288 -15 -5)" fill="#EBB4BB" />
+              <circle cx="0" cy="0" r="5" fill="#A54839" />
+            </g>
+          </svg>
+
+          <!-- Peeking Right Cosmos Florals -->
+          <svg class="env-floral-right" viewBox="0 0 190 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M45 170 C72 125, 102 82, 138 32" stroke="#6E7E58" stroke-width="2" stroke-linecap="round" />
+            <path d="M55 172 C95 142, 132 118, 168 96" stroke="#7A8B64" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M40 165 C55 112, 68 72, 78 26" stroke="#6E7E58" stroke-width="1.7" stroke-linecap="round" />
+            <g transform="translate(86, 118) rotate(8)">
+              <ellipse cx="0" cy="-21" rx="10" ry="18" fill="#E6A3AC" />
+              <ellipse cx="20" cy="-6" rx="10" ry="18" transform="rotate(72 20 -6)" fill="#DC8F9B" />
+              <ellipse cx="12" cy="17" rx="10" ry="18" transform="rotate(144 12 17)" fill="#E8ACB4" />
+              <ellipse cx="-12" cy="17" rx="10" ry="18" transform="rotate(216 -12 17)" fill="#D98996" />
+              <ellipse cx="-20" cy="-6" rx="10" ry="18" transform="rotate(288 -20 -6)" fill="#EBB6BD" />
+              <circle cx="0" cy="0" r="7" fill="#9E4234" />
+              <circle cx="0" cy="0" r="3.5" fill="#E6B96B" />
+            </g>
+            <g transform="translate(132, 62) rotate(-18)">
+              <ellipse cx="0" cy="-16" rx="8" ry="14" fill="#ECC0C5" />
+              <ellipse cx="15" cy="-5" rx="8" ry="14" transform="rotate(72 15 -5)" fill="#E29DA6" />
+              <ellipse cx="9" cy="13" rx="8" ry="14" transform="rotate(144 9 13)" fill="#ECC0C5" />
+              <ellipse cx="-9" cy="13" rx="8" ry="14" transform="rotate(216 -9 13)" fill="#DF959F" />
+              <ellipse cx="-15" cy="-5" rx="8" ry="14" transform="rotate(288 -15 -5)" fill="#EBB4BB" />
+              <circle cx="0" cy="0" r="5" fill="#A54839" />
+            </g>
+          </svg>
+
+          <!-- Open Top Envelope Flap -->
+          <svg class="envelope-top-flap" viewBox="0 0 480 120" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M8 116 L216 12 Q240 -2 264 12 L472 116 Z" fill="#F1D5D7" stroke="#E4C1C4" stroke-width="1.2" />
+          </svg>
+
+          <!-- Inner Cream RSVP Card -->
+          <div class="envelope-letter-card">
+            <h2 class="rsvp-title">RSVP</h2>
+            <p class="rsvp-prompt">
+              Let us know if you'll be joining us for our celebrations <span class="inline-heart" aria-hidden="true">&hearts;</span>
+            </p>
+            <button type="button" class="confirm-btn" id="openRsvpModalBtn">
+              <span id="rsvpBtnLabel">Confirm Your Presence</span>
+            </button>
+          </div>
+
+          <!-- Front Folded Blush Pocket -->
+          <svg class="envelope-front-pocket" viewBox="0 0 500 135" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 12 L250 96 L4 130 Q0 129 0 124 Z" fill="#F2D7D9" />
+            <path d="M496 12 L250 96 L496 130 Q500 129 500 124 Z" fill="#EED0D2" />
+            <path d="M0 128 L228 66 Q250 60 272 66 L500 128 Q498 135 490 135 L10 135 Q2 135 0 128 Z" fill="#F5DCDE" stroke="#E5C2C5" stroke-width="1" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- FOOTER SIGNATURE -->
+      <footer class="sheet-footer">
+        <svg class="footer-bow" viewBox="0 0 64 30" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 13 C24 4, 10 5, 12 13 C14 19, 24 17, 32 13 Z" stroke="#8E2B38" stroke-width="1.35" />
+          <path d="M32 13 C40 4, 54 5, 52 13 C50 19, 40 17, 32 13 Z" stroke="#8E2B38" stroke-width="1.35" />
+          <path d="M30 14 L18 26 M34 14 L46 26" stroke="#8E2B38" stroke-width="1.3" stroke-linecap="round" />
+        </svg>
+        <p class="footer-signature">Maya &amp; Vihaan</p>
+      </footer>
+
+    </article>
+  </main>
+
+  <!-- Subtle Floating Ambience Pill (Music & Petals) -->
+  <div class="ambient-controls">
+    <button type="button" class="pill-control" id="musicToggleBtn" aria-pressed="false" title="Toggle soft acoustic wedding melody">
+      <span id="musicIcon">&#9834;</span>
+      <span id="musicText">Melody Off</span>
+    </button>
+  </div>
+
+  <!-- ==========================================================================
+       GALLERY LIGHTBOX MODAL
+       ========================================================================== -->
+  <div class="modal-backdrop" id="galleryLightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxCaptionTitle">
+    <div class="modal-paper" style="text-align:center;">
+      <button type="button" class="modal-close" data-close-modal="galleryLightboxModal" aria-label="Close photo preview">&times;</button>
+      <p class="gate-subtitle" id="lightboxCelebrationTag" style="margin-bottom:0.75rem;">Mehendi &bull; 26 Nov</p>
+      <div class="lightbox-polaroid-shell">
+        <img id="lightboxImage" src="" alt="" />
+        <p class="gallery-card-caption" id="lightboxCaptionTitle" style="font-size:1.25rem; margin-top:0.55rem;"></p>
+      </div>
+      <p id="lightboxCounter" style="font-family:var(--font-mono); font-size:0.74rem; color:var(--typewriter-muted);"></p>
+      <div class="lightbox-controls">
+        <button type="button" class="lightbox-nav-btn" id="lightboxPrevBtn" aria-label="Previous photo">&larr; Previous</button>
+        <button type="button" class="lightbox-nav-btn" id="lightboxNextBtn" aria-label="Next photo">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       EVENT DETAILS MODAL
+       ========================================================================== -->
+  <div class="modal-backdrop" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle">
+    <div class="modal-paper">
+      <button type="button" class="modal-close" data-close-modal="eventModal" aria-label="Close modal">&times;</button>
+      <h3 class="modal-script-head" id="eventModalTitle">Mehendi</h3>
+      <p class="modal-sub" id="eventModalDate">Friday, 26 November 2027 &bull; 4:00 PM</p>
+      <div style="font-size:0.86rem; line-height:1.72; text-align:center; color:var(--typewriter-ink);">
+        <p id="eventModalVenue" style="font-weight:700; margin-bottom:0.55rem;">The Mango Lawn, The Courtyard, Goa</p>
+        <p id="eventModalDesc" style="margin-bottom:0.85rem;"></p>
+        <p id="eventModalDress" style="display:inline-block; background:var(--blush-card); padding:0.4rem 0.9rem; border-radius:12px; color:var(--crimson-ink); font-size:0.8rem;"></p>
+      </div>
+      <div style="text-align:center; margin-top:1.1rem;">
+        <button type="button" class="ics-btn" id="downloadEventIcsBtn">
+          <span>+ Save Event to Calendar (.ics)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       INTERACTIVE RSVP MODAL
+       ========================================================================== -->
+  <div class="modal-backdrop" id="rsvpModal" role="dialog" aria-modal="true" aria-labelledby="rsvpModalTitle">
+    <div class="modal-paper">
+      <button type="button" class="modal-close" data-close-modal="rsvpModal" aria-label="Close RSVP modal">&times;</button>
+      <h3 class="modal-script-head" id="rsvpModalTitle">Confirm Your Presence</h3>
+      <p class="modal-sub">Maya &amp; Vihaan &bull; 26–28 November 2027, Goa</p>
+
+      <form id="rsvpForm">
+        <div class="form-group">
+          <label class="form-label" for="guestName">Your Full Name *</label>
+          <input class="form-input" type="text" id="guestName" name="guestName" placeholder="e.g., Aarav & Meera Kapoor" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="attendanceStatus">Will you be celebrating with us? *</label>
+          <select class="form-select" id="attendanceStatus" name="attendanceStatus">
+            <option value="attending">Joyfully Accepting — Counting down the days!</option>
+            <option value="declining">Regretfully Declining — Sending love from afar</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="guestsCountGroup">
+          <label class="form-label" for="guestCount">Number of Guests</label>
+          <select class="form-select" id="guestCount" name="guestCount">
+            <option value="1">1 Guest</option>
+            <option value="2" selected>2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="eventsSelectGroup">
+          <span class="form-label">Events Attending</span>
+          <div class="event-checks">
+            <label class="check-pill">
+              <input type="checkbox" name="events" value="Mehendi (26 Nov)" checked />
+              <span>Mehendi</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" name="events" value="Sangeet (27 Nov)" checked />
+              <span>Sangeet</span>
+            </label>
+            <label class="check-pill">
+              <input type="checkbox" name="events" value="The Wedding (28 Nov)" checked />
+              <span>Wedding</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="guestNote">A Note or Song Request for the Couple</label>
+          <textarea class="form-textarea" id="guestNote" name="guestNote" rows="2" placeholder="Write a blessing or a song that will bring you to the dance floor..."></textarea>
+        </div>
+
+        <div style="text-align:center; margin-top:1.25rem;">
+          <button type="submit" class="confirm-btn" style="width:100%;">
+            <span>Send RSVP to Maya &amp; Vihaan &hearts;</span>
+          </button>
+        </div>
+      </form>
+
+      <div class="rsvp-success-box" id="rsvpSuccess" hidden>
+        <p style="font-family:var(--font-hand); font-size:1.65rem; color:var(--crimson-ink); margin-bottom:0.4rem;">
+          Thank you, <span id="savedGuestName"></span>!
+        </p>
+        <p id="savedSummaryText" style="font-size:0.84rem; line-height:1.65; color:var(--typewriter-ink);"></p>
+        <button type="button" class="ics-btn" id="downloadWeddingIcsBtn">
+          <span>+ Add Wedding Weekend to Calendar (.ics)</span>
+        </button>
+        <div style="margin-top:0.85rem;">
+          <button type="button" id="editRsvpBtn" style="background:none; border:none; color:var(--crimson-soft); font-family:var(--font-typewriter); font-size:0.75rem; text-decoration:underline; cursor:pointer;">
+            Update RSVP response
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------------
+         1. OPENING WAX SEAL GATE
+         ------------------------------------------------------------------------ */
+      const gateOverlay = document.getElementById('gateOverlay');
+      const openInviteBtn = document.getElementById('openInviteBtn');
+
+      function openInvitation() {
+        gateOverlay.classList.add('is-opened');
+        sessionStorage.setItem('mv_invite_opened', '1');
+      }
+
+      if (sessionStorage.getItem('mv_invite_opened') === '1') {
+        gateOverlay.style.display = 'none';
+      } else {
+        openInviteBtn.addEventListener('click', openInvitation);
+      }
+
+      /* ------------------------------------------------------------------------
+         2. LIVE WEDDING COUNTDOWN (28 NOVEMBER 2027, 17:30 IST)
+         ------------------------------------------------------------------------ */
+      const weddingTarget = new Date('2027-11-28T17:30:00+05:30').getTime();
+      const cdDays = document.getElementById('cdDays');
+      const cdHours = document.getElementById('cdHours');
+      const cdMins = document.getElementById('cdMins');
+      const cdSecs = document.getElementById('cdSecs');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, weddingTarget - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / (1000 * 60)) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        cdDays.textContent = String(days);
+        cdHours.textContent = String(hours).padStart(2, '0');
+        cdMins.textContent = String(mins).padStart(2, '0');
+        cdSecs.textContent = String(secs).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      /* ------------------------------------------------------------------------
+         3. SCROLL-TRIGGERED REVEALS
+         ------------------------------------------------------------------------ */
+      const revealEls = document.querySelectorAll('.reveal-item');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      /* ------------------------------------------------------------------------
+         4. CELEBRATION CARDS INTERACTIVE DETAILS + .ICS GENERATOR
+         ------------------------------------------------------------------------ */
+      const EVENTS_DATA = {
+        mehendi: {
+          title: 'Mehendi',
+          date: 'Friday, 26 November 2027 • 4:00 PM',
+          venue: 'The Mango Lawn, The Courtyard, Goa',
+          desc: 'An afternoon under the coastal palms with intricate henna artistry, fresh marigold garlands, acoustic folk tunes, and chilled kokum spritzers.',
+          dress: 'Attire: Pastel Linens, Floral Silks & Breezy Resort Wear',
+          startIcs: '20271126T160000',
+          endIcs: '20271126T200000'
+        },
+        sangeet: {
+          title: 'Sangeet',
+          date: 'Saturday, 27 November 2027 • 7:30 PM',
+          venue: 'The Starlight Pavilion, The Courtyard, Goa',
+          desc: 'A glittering evening beneath mirror balls and fairy lights filled with family performances, heartfelt toasts, and dancing late into the Goan night.',
+          dress: 'Attire: Festive Cocktail, Sequins & Jewel-Toned Silhouettes',
+          startIcs: '20271127T193000',
+          endIcs: '20271127T233000'
+        },
+        wedding: {
+          title: 'The Wedding',
+          date: 'Sunday, 28 November 2027 • 5:30 PM',
+          venue: 'The Seafront Courtyard, The Courtyard, Goa',
+          desc: 'As the sun dips over the Arabian Sea, join us beneath a blush-draped mandap as we exchange vows and begin our forever surrounded by the people we love most.',
+          dress: 'Attire: Traditional Indian Heritage & Soft Pastel Formals',
+          startIcs: '20271128T173000',
+          endIcs: '20271128T223000'
+        }
+      };
+
+      const eventModal = document.getElementById('eventModal');
+      const eventModalTitle = document.getElementById('eventModalTitle');
+      const eventModalDate = document.getElementById('eventModalDate');
+      const eventModalVenue = document.getElementById('eventModalVenue');
+      const eventModalDesc = document.getElementById('eventModalDesc');
+      const eventModalDress = document.getElementById('eventModalDress');
+      const downloadEventIcsBtn = document.getElementById('downloadEventIcsBtn');
+      let activeEventKey = 'wedding';
+
+      function openEventModal(key) {
+        const data = EVENTS_DATA[key];
+        if (!data) return;
+        activeEventKey = key;
+        eventModalTitle.textContent = data.title;
+        eventModalDate.textContent = data.date;
+        eventModalVenue.textContent = data.venue;
+        eventModalDesc.textContent = data.desc;
+        eventModalDress.textContent = data.dress;
+        eventModal.classList.add('is-open');
+      }
+
+      document.querySelectorAll('.scallop-card').forEach((card) => {
+        card.addEventListener('click', () => openEventModal(card.dataset.event));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openEventModal(card.dataset.event);
+          }
+        });
+      });
+
+      function downloadIcsFile(title, startIcs, endIcs, location, description) {
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Maya & Vihaan Wedding//EN',
+          'BEGIN:VEVENT',
+          `DTSTART:${startIcs}`,
+          `DTEND:${endIcs}`,
+          `SUMMARY:Maya & Vihaan — ${title}`,
+          `LOCATION:${location}`,
+          `DESCRIPTION:${description}`,
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `Maya-Vihaan-${title.replace(/\s+/g, '-')}.ics`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+
+      downloadEventIcsBtn.addEventListener('click', () => {
+        const ev = EVENTS_DATA[activeEventKey];
+        downloadIcsFile(ev.title, ev.startIcs, ev.endIcs, ev.venue, ev.desc);
+      });
+
+      /* ------------------------------------------------------------------------
+         4B. DYNAMIC GALLERY SESSION (AUTO-ADAPTS TO ANY CELEBRATIONS & PHOTOS)
+         Add, edit, or remove objects inside CELEBRATIONS_GALLERY_DATA and the
+         tabs, chapter notes, responsive Polaroid grid, and lightbox adapt
+         automatically without changing HTML or CSS.
+         ------------------------------------------------------------------------ */
+      const CELEBRATIONS_GALLERY_DATA = [
+        {
+          id: 'mehendi',
+          name: 'Mehendi',
+          date: '26 Nov',
+          subtitle: 'Henna artistry, marigolds & afternoon laughter on the Mango Lawn',
+          photos: [
+            {
+              src: 'https://images.unsplash.com/photo-1610173827043-9db50e0d8ef9?auto=format&fit=crop&w=700&q=85',
+              caption: 'Henna & Marigolds',
+              alt: 'Intricate bridal mehendi henna patterns surrounded by fresh blooms'
+            },
+            {
+              src: 'https://images.unsplash.com/photo-1595407753234-0882f1e77954?auto=format&fit=crop&w=700&q=85',
+              caption: 'Sunlit Lawn Toasts',
+              alt: 'Warm afternoon floral table decor and festive celebration details'
+            },
+            {
+              src: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=700&q=85',
+              caption: 'Afternoon Smiles',
+              alt: 'Maya and Vihaan sharing a joyful candid moment outdoors'
+            },
+            {
+              src: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=85',
+              caption: 'Petals in the Breeze',
+              alt: 'Soft pastel floral arrangements welcoming guests to the lawn'
+            }
+          ]
+        },
+        {
+          id: 'sangeet',
+          name: 'Sangeet',
+          date: '27 Nov',
+          subtitle: 'Starlight melodies, family dances & warm fairy-lit toasts',
+          photos: [
+            {
+              src: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=85',
+              caption: 'Under the Fairy Lights',
+              alt: 'Evening celebration illuminated by warm string lights'
+            },
+            {
+              src: 'https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=85',
+              caption: 'First Dance Rehearsal',
+              alt: 'Couple dancing together under soft evening lights'
+            },
+            {
+              src: 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=700&q=85',
+              caption: 'Music Till Midnight',
+              alt: 'Sparkling evening celebration lights and music atmosphere'
+            }
+          ]
+        },
+        {
+          id: 'wedding',
+          name: 'The Wedding',
+          date: '28 Nov',
+          subtitle: 'Golden hour vows beside the Arabian Sea at The Courtyard',
+          photos: [
+            {
+              src: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=700&q=85',
+              caption: 'The Courtyard Mandap',
+              alt: 'Blush and ivory outdoor garden wedding ceremony setup'
+            },
+            {
+              src: 'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=85',
+              caption: 'Golden Hour Promise',
+              alt: 'Couple silhouette forming a heart at sunset by the coast'
+            },
+            {
+              src: 'https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=700&q=85',
+              caption: 'Walking Together',
+              alt: 'Romantic wedding portrait surrounded by garden greenery'
+            },
+            {
+              src: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=700&q=85',
+              caption: 'Forever Begins',
+              alt: 'Couple celebrating amidst soft floral petals and warm sunlight'
+            }
+          ]
+        }
+      ];
+
+      const galleryTabsBar = document.getElementById('galleryTabsBar');
+      const galleryChapterNote = document.getElementById('galleryChapterNote');
+      const galleryChapterTitle = document.getElementById('galleryChapterTitle');
+      const galleryChapterDesc = document.getElementById('galleryChapterDesc');
+      const galleryDynamicGrid = document.getElementById('galleryDynamicGrid');
+
+      const galleryLightboxModal = document.getElementById('galleryLightboxModal');
+      const lightboxCelebrationTag = document.getElementById('lightboxCelebrationTag');
+      const lightboxImage = document.getElementById('lightboxImage');
+      const lightboxCaptionTitle = document.getElementById('lightboxCaptionTitle');
+      const lightboxCounter = document.getElementById('lightboxCounter');
+      const lightboxPrevBtn = document.getElementById('lightboxPrevBtn');
+      const lightboxNextBtn = document.getElementById('lightboxNextBtn');
+
+      const TILT_ANGLES = [-2.4, 2.1, -1.7, 2.5, -2.0, 1.8];
+      let activeGalleryFilter = 'all';
+      let currentLightboxList = [];
+      let currentLightboxIndex = 0;
+
+      function getVisiblePhotos(filterId) {
+        if (filterId === 'all') {
+          return CELEBRATIONS_GALLERY_DATA.flatMap((celeb) =>
+            (celeb.photos || []).map((photo) => ({
+              ...photo,
+              celebrationName: celeb.name,
+              celebrationDate: celeb.date
+            }))
+          );
+        }
+        const found = CELEBRATIONS_GALLERY_DATA.find((c) => c.id === filterId);
+        if (!found) return [];
+        return (found.photos || []).map((photo) => ({
+          ...photo,
+          celebrationName: found.name,
+          celebrationDate: found.date
+        }));
+      }
+
+      function renderGalleryTabs() {
+        if (!galleryTabsBar) return;
+        const totalPhotos = CELEBRATIONS_GALLERY_DATA.reduce(
+          (sum, c) => sum + ((c.photos && c.photos.length) || 0),
+          0
+        );
+
+        const tabs = [
+          { id: 'all', label: 'All Moments', count: totalPhotos },
+          ...CELEBRATIONS_GALLERY_DATA.map((c) => ({
+            id: c.id,
+            label: c.name,
+            count: (c.photos && c.photos.length) || 0
+          }))
+        ];
+
+        galleryTabsBar.innerHTML = '';
+        tabs.forEach((tab) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'gallery-tab-pill' + (activeGalleryFilter === tab.id ? ' is-active' : '');
+          btn.setAttribute('role', 'tab');
+          btn.setAttribute('aria-selected', String(activeGalleryFilter === tab.id));
+          btn.dataset.filter = tab.id;
+          btn.innerHTML = `<span>${tab.label}</span><span class="gallery-tab-count">(${tab.count})</span>`;
+          btn.addEventListener('click', () => {
+            if (activeGalleryFilter === tab.id) return;
+            activeGalleryFilter = tab.id;
+            renderGalleryTabs();
+            renderGalleryContent(true);
+          });
+          galleryTabsBar.appendChild(btn);
+        });
+      }
+
+      function openGalleryLightbox(items, startIndex) {
+        if (!items.length) return;
+        currentLightboxList = items;
+        currentLightboxIndex = startIndex;
+        updateLightboxView();
+        galleryLightboxModal.classList.add('is-open');
+      }
+
+      function updateLightboxView() {
+        const item = currentLightboxList[currentLightboxIndex];
+        if (!item) return;
+        lightboxImage.style.opacity = '0.35';
+        setTimeout(() => {
+          lightboxImage.src = item.src;
+          lightboxImage.alt = item.alt || item.caption;
+          lightboxCaptionTitle.textContent = item.caption;
+          lightboxCelebrationTag.textContent = `${item.celebrationName} • ${item.celebrationDate}`;
+          lightboxCounter.textContent = `Memory ${currentLightboxIndex + 1} of ${currentLightboxList.length}`;
+          lightboxImage.style.opacity = '1';
+        }, 120);
+      }
+
+      function renderGalleryContent(animateSwitch) {
+        if (!galleryDynamicGrid) return;
+        const items = getVisiblePhotos(activeGalleryFilter);
+
+        if (animateSwitch && galleryChapterNote) {
+          galleryChapterNote.classList.add('is-switching');
+        }
+
+        setTimeout(() => {
+          if (activeGalleryFilter === 'all') {
+            galleryChapterTitle.textContent = `All Celebrations (${CELEBRATIONS_GALLERY_DATA.length} Chapters)`;
+            galleryChapterDesc.textContent = CELEBRATIONS_GALLERY_DATA.map((c) => `${c.name} (${c.date})`).join(' • ');
+          } else {
+            const chapter = CELEBRATIONS_GALLERY_DATA.find((c) => c.id === activeGalleryFilter);
+            if (chapter) {
+              galleryChapterTitle.textContent = `${chapter.name} — ${chapter.date}`;
+              galleryChapterDesc.textContent = chapter.subtitle;
+            }
+          }
+          if (galleryChapterNote) {
+            galleryChapterNote.classList.remove('is-switching');
+          }
+
+          galleryDynamicGrid.dataset.count = String(items.length);
+          galleryDynamicGrid.innerHTML = '';
+
+          items.forEach((item, idx) => {
+            const card = document.createElement('figure');
+            card.className = 'gallery-polaroid-card';
+            card.setAttribute('role', 'button');
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('aria-label', `Open photo: ${item.caption} (${item.celebrationName})`);
+
+            const tilt = TILT_ANGLES[idx % TILT_ANGLES.length];
+            const tapeTilt = idx % 2 === 0 ? '-1.5deg' : '2deg';
+            card.style.setProperty('--tilt', `${tilt}deg`);
+            card.style.setProperty('--tape-tilt', tapeTilt);
+
+            card.innerHTML = `
+              <div class="gallery-tape"></div>
+              <div class="gallery-photo-frame">
+                <img src="${item.src}" alt="${item.alt || item.caption}" loading="lazy" />
+                <span class="gallery-badge-tag">${item.celebrationName}</span>
+              </div>
+              <figcaption class="gallery-card-caption">${item.caption}</figcaption>
+              <p class="gallery-card-sub">${item.celebrationDate}</p>
+            `;
+
+            card.addEventListener('click', () => openGalleryLightbox(items, idx));
+            card.addEventListener('keydown', (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                openGalleryLightbox(items, idx);
+              }
+            });
+
+            galleryDynamicGrid.appendChild(card);
+
+            // Staggered entrance reveal
+            requestAnimationFrame(() => {
+              setTimeout(() => {
+                card.classList.add('is-revealed');
+              }, 55 * idx);
+            });
+          });
+        }, animateSwitch ? 140 : 0);
+      }
+
+      if (lightboxPrevBtn && lightboxNextBtn) {
+        lightboxPrevBtn.addEventListener('click', () => {
+          if (!currentLightboxList.length) return;
+          currentLightboxIndex = (currentLightboxIndex - 1 + currentLightboxList.length) % currentLightboxList.length;
+          updateLightboxView();
+        });
+
+        lightboxNextBtn.addEventListener('click', () => {
+          if (!currentLightboxList.length) return;
+          currentLightboxIndex = (currentLightboxIndex + 1) % currentLightboxList.length;
+          updateLightboxView();
+        });
+      }
+
+      // Public helper so new celebrations/photos can be added dynamically at runtime if needed
+      window.WeddingGallerySession = {
+        getCelebrations: () => CELEBRATIONS_GALLERY_DATA,
+        refresh: () => {
+          renderGalleryTabs();
+          renderGalleryContent(false);
+        }
+      };
+
+      renderGalleryTabs();
+      renderGalleryContent(false);
+
+      /* ------------------------------------------------------------------------
+         5. RSVP MODAL & LOCAL PERSISTENCE
+         ------------------------------------------------------------------------ */
+      const rsvpModal = document.getElementById('rsvpModal');
+      const openRsvpModalBtn = document.getElementById('openRsvpModalBtn');
+      const rsvpBtnLabel = document.getElementById('rsvpBtnLabel');
+      const rsvpForm = document.getElementById('rsvpForm');
+      const rsvpSuccess = document.getElementById('rsvpSuccess');
+      const attendanceStatus = document.getElementById('attendanceStatus');
+      const guestsCountGroup = document.getElementById('guestsCountGroup');
+      const eventsSelectGroup = document.getElementById('eventsSelectGroup');
+      const savedGuestName = document.getElementById('savedGuestName');
+      const savedSummaryText = document.getElementById('savedSummaryText');
+      const editRsvpBtn = document.getElementById('editRsvpBtn');
+      const downloadWeddingIcsBtn = document.getElementById('downloadWeddingIcsBtn');
+
+      attendanceStatus.addEventListener('change', () => {
+        const isAttending = attendanceStatus.value === 'attending';
+        guestsCountGroup.style.display = isAttending ? 'block' : 'none';
+        eventsSelectGroup.style.display = isAttending ? 'block' : 'none';
+      });
+
+      function renderSavedRsvp(record) {
+        rsvpForm.hidden = true;
+        rsvpSuccess.hidden = false;
+        savedGuestName.textContent = record.name;
+        if (record.status === 'attending') {
+          savedSummaryText.textContent = `We are thrilled to welcome ${record.count} guest(s) for ${record.events.join(', ')} at The Courtyard, Goa.`;
+          rsvpBtnLabel.textContent = 'Presence Confirmed ♥';
+        } else {
+          savedSummaryText.textContent = 'Your warm wishes have been recorded. You will be dearly missed in Goa!';
+          rsvpBtnLabel.textContent = 'RSVP Received ♥';
+        }
+      }
+
+      const existingRsvp = localStorage.getItem('mv_wedding_rsvp');
+      if (existingRsvp) {
+        try {
+          renderSavedRsvp(JSON.parse(existingRsvp));
+        } catch (err) {
+          localStorage.removeItem('mv_wedding_rsvp');
+        }
+      }
+
+      openRsvpModalBtn.addEventListener('click', () => {
+        rsvpModal.classList.add('is-open');
+      });
+
+      editRsvpBtn.addEventListener('click', () => {
+        rsvpSuccess.hidden = true;
+        rsvpForm.hidden = false;
+      });
+
+      rsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('guestName').value.trim();
+        const status = attendanceStatus.value;
+        const count = document.getElementById('guestCount').value;
+        const checkedEvents = Array.from(rsvpForm.querySelectorAll('input[name="events"]:checked')).map((el) => el.value);
+        const note = document.getElementById('guestNote').value.trim();
+
+        const record = {
+          name,
+          status,
+          count,
+          events: checkedEvents.length ? checkedEvents : ['All Celebrations'],
+          note
+        };
+        localStorage.setItem('mv_wedding_rsvp', JSON.stringify(record));
+        renderSavedRsvp(record);
+      });
+
+      downloadWeddingIcsBtn.addEventListener('click', () => {
+        downloadIcsFile(
+          'The Wedding',
+          '20271128T173000',
+          '20271128T223000',
+          'The Courtyard, Goa',
+          'Wedding celebration of Maya & Vihaan at The Courtyard, Goa.'
+        );
+      });
+
+      /* Close Modals via button, backdrop click, or Escape key */
+      document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById(btn.dataset.closeModal).classList.remove('is-open');
+        });
+      });
+
+      [eventModal, rsvpModal, galleryLightboxModal].forEach((modal) => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.remove('is-open');
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          eventModal.classList.remove('is-open');
+          rsvpModal.classList.remove('is-open');
+          galleryLightboxModal.classList.remove('is-open');
+        } else if (galleryLightboxModal.classList.contains('is-open')) {
+          if (e.key === 'ArrowLeft') lightboxPrevBtn.click();
+          if (e.key === 'ArrowRight') lightboxNextBtn.click();
+        }
+      });
+
+      /* ------------------------------------------------------------------------
+         6. GENTLE WEB AUDIO ACOUSTIC HARP / MUSIC BOX MELODY (USER TOGGLED)
+         ------------------------------------------------------------------------ */
+      const musicToggleBtn = document.getElementById('musicToggleBtn');
+      const musicText = document.getElementById('musicText');
+      let audioCtx = null;
+      let melodyTimer = null;
+      let isPlaying = false;
+
+      const NOTES = [261.63, 329.63, 392.0, 493.88, 587.33, 493.88, 392.0, 329.63];
+      let noteIdx = 0;
+
+      function playSoftNote(freq) {
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.035, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.85);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.9);
+      }
+
+      musicToggleBtn.addEventListener('click', () => {
+        if (!isPlaying) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!audioCtx) audioCtx = new AudioContextClass();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+
+          isPlaying = true;
+          musicToggleBtn.setAttribute('aria-pressed', 'true');
+          musicText.textContent = 'Melody On';
+          playSoftNote(NOTES[noteIdx++ % NOTES.length]);
+          melodyTimer = setInterval(() => {
+            playSoftNote(NOTES[noteIdx++ % NOTES.length]);
+          }, 950);
+        } else {
+          isPlaying = false;
+          musicToggleBtn.setAttribute('aria-pressed', 'false');
+          musicText.textContent = 'Melody Off';
+          clearInterval(melodyTimer);
+        }
+      });
+
+      /* ------------------------------------------------------------------------
+         7. SUBTLE FLOATING BLUSH PETALS CANVAS
+         ------------------------------------------------------------------------ */
+      const canvas = document.getElementById('petal-canvas');
+      const ctx = canvas.getContext('2d');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!prefersReducedMotion && ctx) {
+        let width = (canvas.width = window.innerWidth);
+        let height = (canvas.height = window.innerHeight);
+
+        window.addEventListener('resize', () => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        });
+
+        const PETAL_COUNT = width < 640 ? 12 : 20;
+        const petals = Array.from({ length: PETAL_COUNT }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 4 + Math.random() * 5,
+          speedY: 0.25 + Math.random() * 0.45,
+          drift: (Math.random() - 0.5) * 0.4,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.018,
+          alpha: 0.22 + Math.random() * 0.25
+        }));
+
+        function animatePetals() {
+          ctx.clearRect(0, 0, width, height);
+          for (const p of petals) {
+            p.y += p.speedY;
+            p.x += p.drift + Math.sin(p.angle) * 0.25;
+            p.angle += p.spin;
+
+            if (p.y > height + 15) {
+              p.y = -15;
+              p.x = Math.random() * width;
+            }
+            if (p.x > width + 15) p.x = -15;
+            if (p.x < -15) p.x = width + 15;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.angle);
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.r, p.r * 0.58, 0, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(229, 158, 168, ${p.alpha})`;
+            ctx.fill();
+            ctx.restore();
+          }
+          requestAnimationFrame(animatePetals);
+        }
+        animatePetals();
+      }
+    })();
+  </script>
+</body>
+</html>

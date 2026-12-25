@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "3.0.0",
+  "generatedAt": "2026-12-25T13:52:37.981Z",
+  "counts": {
+    "total": 9,
+    "web": 6,
+    "poster": 3
+  },
+  "templates": [
+    {
+      "id": "WEB-MONSOON-VOWS",
+      "title": "Monsoon Vows",
+      "format": "web",
+      "occasion": "Wedding",
+      "languages": [
+        "English"
+      ],
+      "previewType": "html_web",
+      "htmlPath": "templates/web/Monsoon Vows.html",
+      "previewSrc": "templates/web/Monsoon Vows.html",
+      "thumbnail": "",
+      "aspectRatio": "4 / 3",
+      "dimensions": "Responsive Web",
+      "displayStatus": "Active",
+      "status": "production",
+      "price": 299,
+      "sizeKb": 65.2,
+      "description": "Anika & Nikhil — Meet us in the rain | Munnar, Kerala"
+    },
+    {
+      "id": "WEB-ROMANTIC-FLORAL",
+      "title": "Romantic Floral",
+      "format": "web",
+      "occasion": "Wedding",
+      "languages": [
+        "English"
+      ],
+      "previewType": "html_web",
+      "htmlPath": "templates/web/Romantic Floral.html",
+      "previewSrc": "templates/web/Romantic Floral.html",
+      "thumbnail": "",
+      "aspectRatio": "4 / 3",
+      "dimensions": "Responsive Web",
+      "displayStatus": "Active",
+      "status": "production",
+      "price": 299,
+      "sizeKb": 183,
+      "description": "Ananya & Rahul | Wedding Celebration"
+    },
+    {
+      "id": "WEB-THE-ROYAL-CHETTINAD",
+      "title": "The Royal Chettinad",
+      "format": "web",
+      "occasion": "Wedding",
+      "languages": [
+        "Tamil",
+        "English"
+      ],
+      "previewType": "html_web",
+      "htmlPath": "templates/web/The Royal Chettinad.html",
+      "previewSrc": "templates/web/The Royal Chettinad.html",
+      "thumbnail": "",
+      "aspectRatio": "4 / 3",
+      "dimensions": "Responsive Web",
+      "displayStatus": "Active",
+      "status": "production",
+      "price": 299,
+      "sizeKb": 6939.1,
+      "description": "ARSHIVI — The Royal Wedding of Arjun & Priya | 20 December 2026"
+    },
+    {
+      "id": "WEB-THE-WEDDING-CHAOS",
+      "title": "The Wedding Chaos",
+      "format": "web",
+      "occasion": "Wedding",
+      "languages": [
+        "English"
+      ],
+      "previewType": "html_web",
+      "htmlPath": "templates/web/The Wedding Chaos.html",
+      "previewSrc": "templates/web/The Wedding Chaos.html",
+      "thumbnail": "",
+      "aspectRatio": "4 / 3",
+      "dimensions": "Responsive Web",
+      "displayStatus": "Active",
+      "status": "production",
+      "price": 299,
+      "sizeKb": 32.4,
+      "description": "The Wedding Chaos 😂 | You're Invited!"
+    },
+    {
+      "id": "WEB-VINTAGE-SCRAPBOOK",
+      "title": "Vintage Scrapbook",
+      "format": "web",
+      "occasion": "Wedding",
+      "languages": [
+        "English"
+      ],
+      "previewType": "html_web",
+      "htmlPath": "templates/web/Vintage Scrapbook.html",
+      "previewSrc": "templates/web/Vintage Scrapbook.html",
+      "thumbnail": "",
+      "aspectRatio": "4 / 3",
+      "dimensions": "Responsive Web",
+      "displayStatus": "Active",
+      "status": "production",
+      "price": 299,
+      "sizeKb": 109.8,
+      "description": "Maya & Vihaan — 28 November 2027 | The Courtyard, Goa"
+    },
+    {
+      "id": "WEB-WATERCOLOR-POLAROID",
+      "title": "Watercolor Polaroid",
+      "format": "web",
+      "occasion": "Wedding",
+      "languages": [
+        "English"
+      ],
+      "previewType": "html_web",
+      "htmlPath": "templates/web/Watercolor Polaroid.html",
+      "previewSrc": "templates/web/Watercolor Polaroid.html",
+      "thumbnail": "",
+      "aspectRatio": "4 / 3",
+      "dimensions": "Responsive Web",
+      "displayStatus": "Active",
+      "status": "production",
+      "price": 299,
+      "sizeKb": 61.4,
+      "description": "Ananya & Rahul — Wedding Invitation | 14 DEC 2026"
+    },
+    {
+      "id": "POS-ENCHANTED-FOREST",
+      "title": "Enchanted Forest",
+      "format": "poster",
+      "occasion": "Wedding",
+      "languages": [
+        "English"
+      ],
+      "previewType": "html_web",
+      "htmlPath": "templates/poster/Enchanted Forest.html",
+      "previewSrc": "templates/poster/Enchanted Forest.html",
+      "thumbnail": "",
+      "aspectRatio": "504 / 763",
+      "dimensions": "504/763 Poster",
+      "displayStatus": "Active",
+      "status": "production",
+      "price": 299,
+      "sizeKb": 74.9,
+      "description": "The Wedding — Botanical Invitation — HTML poster invitation."
+    },
+    {
+      "id": "POS-GEMINI-CODE-1796213422544",
+      "title": "Wedding Ceremony Invitation",
+      "format": "poster",
+      "occasion": "Wedding",
+      "languages": [
+        "English"
+      ],
+      "previewType": "html_web",
+      "htmlPath": "templates/poster/gemini-code-1796213422544.html",
+      "previewSrc": "templates/poster/gemini-code-1796213422544.html",
+      "thumbnail": "",
+      "aspectRatio": "372 / 700",
+      "dimensions": "372/700 Poster",
+      "displayStatus": "Active",
+      "status": "production",
+      "price": 299,
+      "sizeKb": 33.1,
+      "description": "Printable & shareable HTML poster invitation (372/700 Poster)."
+    },
+    {
+      "id": "POS-MARTINEZ-WEDDING-POSTER",
+      "title": "Martinez Wedding Poster",
+      "format": "poster",
+      "occasion": "Wedding",
+      "languages": [
+        "English"
+      ],
+      "previewType": "html_web",
+      "htmlPath": "templates/poster/martinez_wedding_poster.html",
+      "previewSrc": "templates/poster/martinez_wedding_poster.html",
+      "thumbnail": "",
+      "aspectRatio": "662 / 919",
+      "dimensions": "662/919 Poster",
+      "displayStatus": "Active",
+      "status": "production",
+      "price": 299,
+      "sizeKb": 83,
+      "description": "Mr. and Mrs. Martinez — Wedding Poster — HTML poster invitation."
+    }
+  ]
+}

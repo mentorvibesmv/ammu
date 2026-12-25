@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff4df">
+<title>The Wedding Chaos 😂 | You're Invited!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700;800&family=Pacifico&display=swap');
+:root{--ink:#332b42;--pink:#ff8fab;--peach:#ffb88c;--yellow:#ffe27a;--mint:#a8e6cf;--lilac:#cdb4db;--cream:#fff8eb;--white:#fff;--shadow:0 16px 45px #59425a1c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;overflow-x:hidden}h1,h2,h3,.display{font-family:'Baloo 2',sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.progress{position:fixed;top:0;left:0;height:5px;width:0;background:linear-gradient(90deg,var(--pink),#ffcf70,var(--mint));z-index:99}
+nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(940px,94%);padding:10px 16px;background:#fffdf0e8;backdrop-filter:blur(14px);border:1px solid #fff;border-radius:50px;display:flex;align-items:center;justify-content:space-between;z-index:50;box-shadow:0 8px 30px #45334a14}
+.brand{font-family:'Baloo 2';font-weight:800;font-size:1.2rem}.brand span{color:#f06c91}nav .links{display:flex;gap:17px}nav a{font-size:.84rem;text-decoration:none;color:var(--ink);font-weight:700}nav a:hover{color:#ed668d}
+.pill{border-radius:30px;padding:11px 18px;background:var(--ink);color:#fff;font-weight:800;box-shadow:0 5px 0 #1e192a;transition:.2s} .pill:hover{transform:translateY(-3px) rotate(-2deg);box-shadow:0 8px 0 #1e192a}.pill.pink{background:#ff7fa1;box-shadow:0 5px 0 #d85d7d}.pill.yellow{background:#ffdc68;color:#3a3041;box-shadow:0 5px 0 #d2aa3d}
+.hero{min-height:100svh;padding:125px 20px 70px;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;background:radial-gradient(circle at 15% 20%,#ffe27a88,transparent 25%),radial-gradient(circle at 85% 25%,#ff8fab66,transparent 24%),radial-gradient(circle at 50% 90%,#a8e6cf88,transparent 30%),#fff4df}
+.hero-inner{max-width:900px;position:relative;z-index:2;animation:heroIn 1s both}.eyebrow{display:inline-block;padding:8px 15px;border-radius:30px;background:#fff;border:2px dashed #f4a4b8;font-weight:800;transform:rotate(-2deg)}.hero h1{font-size:clamp(3.3rem,10vw,7.6rem);line-height:.88;margin:22px 0 12px;letter-spacing:-4px}.hero h1 .chaos{color:#f16f92;text-shadow:4px 4px 0 #ffe27a}.script{font-family:Pacifico,cursive;color:#e66b8c;font-size:clamp(1.4rem,4vw,2.3rem)}.hero p{font-size:1.05rem;max-width:600px;margin:18px auto 25px;line-height:1.7}.couple-frame{width:min(390px,80vw);height:270px;margin:25px auto 22px;border:9px solid white;border-radius:28px;box-shadow:var(--shadow);transform:rotate(2deg);overflow:hidden;position:relative;animation:float 4s ease-in-out infinite}.couple-frame img{width:100%;height:100%;object-fit:cover}.sticker{position:absolute;font-size:2.8rem;filter:drop-shadow(0 5px 3px #0002);animation:wobble 3s infinite}.s1{top:17%;left:8%}.s2{top:27%;right:8%;animation-delay:.7s}.s3{bottom:10%;left:15%;animation-delay:1.2s}.hero-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.floaty{position:absolute;pointer-events:none;animation:float 5s ease-in-out infinite}.f1{left:8%;top:35%;font-size:3rem}.f2{right:8%;top:55%;font-size:2.7rem;animation-delay:1s}.f3{right:18%;top:15%;font-size:2rem;animation-delay:2s}
+section{padding:90px 20px;position:relative}.wrap{max-width:1050px;margin:auto}.section-tag{font-size:.8rem;letter-spacing:2px;text-transform:uppercase;font-weight:900;color:#e46d8d}.section-title{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1;margin:10px 0 15px}.center{text-align:center}.sub{max-width:650px;line-height:1.7;color:#655d6b;margin:0 auto 35px}
+.story{background:#fff}.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}.story-photo{border:10px solid #fff2c8;border-radius:30px;overflow:hidden;transform:rotate(-2deg);box-shadow:var(--shadow)}.story-photo img{width:100%;height:420px;object-fit:cover}.speech{background:#fff0f4;padding:27px;border-radius:25px;position:relative;font-size:1.12rem;line-height:1.7;box-shadow:var(--shadow)}.speech:before{content:"";position:absolute;left:-12px;top:35px;border-width:12px 12px 12px 0;border-style:solid;border-color:transparent #fff0f4 transparent transparent}.speech strong{color:#e45f86}
+.countdown{background:linear-gradient(135deg,#d9f5e9,#fff0c9);text-align:center}.timer{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin:30px 0}.timebox{background:#fff;border-radius:22px;padding:18px 20px;min-width:100px;box-shadow:0 8px 0 #a9d8c5}.timebox b{font-family:'Baloo 2';font-size:2.8rem;display:block;line-height:1}.timebox span{font-size:.72rem;letter-spacing:1px;font-weight:900;color:#777}
+.events{background:#fff8eb}.event-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.event{padding:27px;border-radius:28px;background:#fff;box-shadow:var(--shadow);border:2px solid #f7e7d9;transition:.25s}.event:hover{transform:translateY(-8px) rotate(1deg)}.event .emoji{font-size:2.7rem}.event h3{font-size:1.8rem;margin:8px 0}.event p{line-height:1.7;color:#6e6572;margin:5px 0}.event .date{font-weight:900;color:#e46d8d}
+.gallery{background:#f8efff}.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.photo{height:250px;border-radius:22px;overflow:hidden;position:relative;cursor:pointer;box-shadow:var(--shadow);transition:.3s}.photo:nth-child(2n){transform:translateY(18px)}.photo:hover{transform:translateY(-8px) rotate(-1deg) scale(1.02)}.photo img{width:100%;height:100%;object-fit:cover;transition:.5s}.photo:hover img{transform:scale(1.1)}.photo:after{content:"📸";position:absolute;right:12px;bottom:10px;font-size:1.5rem}
+.location{background:#eaf8f1}.map-card{background:#fff;padding:15px;border-radius:28px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1.2fr;gap:20px;align-items:center}.map-card iframe{width:100%;height:280px;border:0;border-radius:18px}.map-copy{padding:18px}.map-copy p{line-height:1.7;color:#655d6b}
+.rsvp{background:#fff0f4}.form-card{max-width:650px;margin:auto;background:#fff;padding:30px;border-radius:28px;box-shadow:var(--shadow)}.field{margin:14px 0}.field label{display:block;font-weight:800;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;padding:14px;border:2px solid #f1dce3;border-radius:14px;background:#fffafd;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:#ff8fab}.field textarea{min-height:100px;resize:vertical}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.wishes{background:#fff7df}.wish-form{max-width:600px;margin:0 auto 30px;background:#fff;padding:24px;border-radius:24px;box-shadow:var(--shadow)}.wish-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.wish{background:#fff;border-radius:20px;padding:18px;box-shadow:0 8px 25px #59425a12;transform:rotate(var(--r,1deg))}.wish p{line-height:1.5}.wish b{color:#e46d8d}
+footer{background:#352b43;color:#fff;text-align:center;padding:65px 20px}footer .script{color:#ffb5c8}footer p{color:#e5dce9}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .7s ease,transform .7s ease}.reveal.show{opacity:1;transform:translateY(0)}
+.modal{position:fixed;inset:0;background:#21182bd9;display:none;place-items:center;z-index:100;padding:20px}.modal.open{display:grid}.modal img{max-width:min(900px,95vw);max-height:82vh;border-radius:20px}.close{position:absolute;top:20px;right:25px;color:#fff;background:#ffffff30;border-radius:50%;width:45px;height:45px;font-size:1.5rem}
+.music{position:fixed;right:18px;bottom:18px;z-index:60;width:54px;height:54px;border-radius:50%;background:#ff8fab;color:#fff;font-size:1.4rem;box-shadow:0 7px 0 #d85d7d;animation:pulse 2s infinite}.music.playing{background:#8bd8b8;box-shadow:0 7px 0 #61ae90}
+.toast{position:fixed;bottom:85px;left:50%;transform:translate(-50%,20px);background:#352b43;color:#fff;padding:12px 18px;border-radius:30px;opacity:0;pointer-events:none;transition:.3s;z-index:110;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;z-index:120;pointer-events:none;animation:fall linear forwards}
+@keyframes heroIn{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-12px) rotate(-1deg)}}
+@keyframes wobble{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(12deg) scale(1.12)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
+@media(max-width:760px){nav .links{display:none}.hero{padding-top:115px}.hero h1{letter-spacing:-2px}.story-grid,.map-card{grid-template-columns:1fr}.story-photo img{height:300px}.speech:before{display:none}.event-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:repeat(2,1fr);gap:9px}.photo{height:190px}.wish-list{grid-template-columns:1fr}.timebox{min-width:72px;padding:13px}.timebox b{font-size:2.1rem}.form-row{grid-template-columns:1fr}section{padding:70px 17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ===== ENHANCEMENTS: couple brand, playful section motion & mini-game ===== */
+.brand{display:flex;align-items:center;gap:8px;font-size:1rem}
+.brand-mark{display:inline-grid;place-items:center;width:37px;height:37px;border-radius:13px;background:linear-gradient(135deg,#ff8fab,#ffe27a);color:#382d43;font-family:'Baloo 2';font-weight:900;font-size:.88rem;border:2px solid #fff;box-shadow:0 3px 0 #e9b0a9;transform:rotate(-7deg)}
+.brand-name{color:var(--ink);font-size:.95rem}
+.big-date-card{background:#fff;border:4px dashed #ff9db4;border-radius:30px;padding:23px 18px;margin:25px auto 30px;max-width:760px;box-shadow:0 12px 0 #f5c4a9, var(--shadow);transform:rotate(-1deg);position:relative;overflow:hidden}
+.big-date-card:before,.big-date-card:after{content:"🎉";position:absolute;font-size:2.4rem;animation:wobble 2s infinite}
+.big-date-card:before{left:15px;top:13px}.big-date-card:after{right:15px;bottom:12px;animation-delay:.6s}
+.date-stamp{font-weight:900;letter-spacing:3px;color:#e46d8d;font-size:.85rem}
+.big-date{font-family:'Baloo 2';font-weight:900;font-size:clamp(2.5rem,8vw,5.8rem);line-height:1.05;letter-spacing:-2px;color:#382d43;text-shadow:3px 4px 0 #ffe27a;margin:9px 0}
+.date-joke{font-weight:700;color:#7b687c}
+.countdown-heading{margin-top:22px}
+section .section-title{animation:titleBob 4s ease-in-out infinite}
+.event:nth-child(odd):hover{animation:cardTilt .45s ease}
+.event:nth-child(even):hover{animation:cardTilt2 .45s ease}
+.story-photo:hover{animation:photoNudge .55s ease}
+.speech{animation:bubbleFloat 5s ease-in-out infinite}
+.timebox{transition:transform .2s}.timebox:hover{transform:translateY(-9px) rotate(4deg)}
+.photo:nth-child(3n):hover{animation:photoPop .45s ease}
+.map-card:hover{transform:rotate(.35deg);transition:transform .3s}
+.form-card:hover,.wish-form:hover{box-shadow:0 20px 55px #59425a25;transition:box-shadow .3s}
+.game-section{background:linear-gradient(135deg,#fff0bd,#ffe8f0 55%,#e7f8ed)}
+.game-card{max-width:760px;margin:auto;background:#fff;padding:18px;border-radius:28px;box-shadow:var(--shadow);border:3px solid #fff}
+.game-top,.game-bottom{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;padding:8px 5px}
+.game-top b{color:#e46d8d;font-size:1.2rem}
+.game-arena{height:310px;border-radius:22px;position:relative;overflow:hidden;background:radial-gradient(circle at 20% 20%,#fff 0 3px,transparent 4px),linear-gradient(135deg,#d8f5e8,#fff0ce);background-size:35px 35px,auto;border:2px dashed #e9c8a5;display:grid;place-items:center}
+.game-intro{text-align:center;padding:20px;max-width:430px}.game-intro h3{font-size:1.8rem;margin:5px}.game-intro p{line-height:1.6;color:#6e6572}.game-big-emoji{font-size:3rem;animation:runInPlace .8s infinite alternate}
+.ring-target{position:absolute;border:0;background:transparent;font-size:2.5rem;filter:drop-shadow(0 5px 3px #6e536044);animation:ringWiggle .55s infinite alternate;transition:transform .12s;touch-action:manipulation}
+.ring-target:hover{transform:scale(1.35) rotate(18deg)}
+.ring-target:active{transform:scale(.5)}
+.game-bottom{align-items:center;color:#6e6572;font-size:.9rem}
+@keyframes titleBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes cardTilt{0%,100%{transform:translateY(-8px) rotate(1deg)}50%{transform:translateY(-10px) rotate(-2deg)}}
+@keyframes cardTilt2{0%,100%{transform:translateY(-8px) rotate(-1deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes photoNudge{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) scale(1.02)}}
+@keyframes bubbleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes photoPop{0%,100%{transform:scale(1)}50%{transform:scale(1.04) rotate(2deg)}}
+@keyframes runInPlace{from{transform:translateX(-8px) rotate(-8deg)}to{transform:translateX(8px) rotate(8deg)}}
+@keyframes ringWiggle{from{transform:rotate(-15deg) translateY(-3px)}to{transform:rotate(15deg) translateY(3px)}}
+@media(max-width:760px){.brand-name{font-size:.78rem}.brand-mark{width:33px;height:33px}.big-date-card{padding:24px 10px}.big-date-card:before,.big-date-card:after{font-size:1.5rem}.game-arena{height:340px}.game-top{font-size:.85rem}}
+
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<nav><div class="brand"><span class="brand-mark" id="brandMark">A&amp;P</span> <span class="brand-name">THE WEDDING CHAOS</span></div><div class="links"><a href="#story">Our Story</a><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#game">Game</a><a href="#rsvp">RSVP</a></div><button class="pill pink" onclick="document.querySelector('#rsvp').scrollIntoView()">I'm Coming 😂</button></nav>
+
+<header class="hero" id="home">
+ <div class="floaty f1">💐</div><div class="floaty f2">🥳</div><div class="floaty f3">💖</div>
+ <div class="hero-inner">
+  <div class="eyebrow">🚨 BREAKING NEWS: THEY'RE GETTING MARRIED!</div>
+  <h1>THE WEDDING<br><span class="chaos">CHAOS 😂</span></h1>
+  <div class="script">Two idiots. One decision. Forever.</div>
+  <div class="couple-frame"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85" alt="Sample wedding couple"></div>
+  <p>After years of being asked <b>"When is your wedding?"</b> ... we finally have an answer. Please come before we change our minds. 🤣</p>
+  <div class="hero-actions"><button class="pill pink" onclick="document.querySelector('#events').scrollIntoView({behavior:'smooth'})">See the wedding drama ↓</button><button class="pill yellow" onclick="shareInvite()">Share this madness ↗</button></div>
+ </div>
+ <div class="sticker s1">💌</div><div class="sticker s2">🕺</div><div class="sticker s3">💃</div>
+</header>
+
+<section class="story" id="story"><div class="wrap story-grid">
+ <div class="story-photo reveal"><img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=900&q=85" alt="Sample couple story"></div>
+ <div class="reveal"><div class="section-tag">THE LEGENDARY LOVE STORY</div><h2 class="section-title">How did this<br>even happen?!</h2><div class="speech">"It all started with a simple <strong>Hi</strong>. One conversation became two, two became a hundred... and now our families have joined the group chat. There is no escape. 😂"<br><br><b>— The soon-to-be husband & wife</b></div><p style="margin-top:20px">P.S. We promise the food will be better than our jokes.</p></div>
+</div></section>
+
+<section class="countdown"><div class="wrap reveal"><div class="section-tag">CIRCLE THIS DAY. NO EXCUSES.</div><div class="big-date-card"><div class="date-stamp">📅 THE BIG DAY</div><div class="big-date" id="bigWeddingDate">25 JANUARY 2027</div><div class="date-joke">Your calendar has been warned. Your friends have been warned. 😂</div></div><h2 class="section-title countdown-heading">The countdown starts NOW! 🎉</h2><p class="sub">Start ironing your outfits. And your dance moves. Especially your dance moves.</p>
+ <div class="timer"><div class="timebox"><b id="days">00</b><span>DAYS</span></div><div class="timebox"><b id="hours">00</b><span>HOURS</span></div><div class="timebox"><b id="mins">00</b><span>MINUTES</span></div><div class="timebox"><b id="secs">00</b><span>SECONDS</span></div></div>
+ <p><b>Save the date. Excuses not accepted.</b> 😜</p>
+</div></section>
+
+<section class="events" id="events"><div class="wrap"><div class="center reveal"><div class="section-tag">THE MAIN EVENT(S)</div><h2 class="section-title">Come for the wedding.<br>Stay for the food. 🍗</h2><p class="sub">Two important occasions. One very hungry guest list.</p></div>
+ <div class="event-grid">
+  <article class="event reveal"><div class="emoji">🎊</div><div class="date">24 JANUARY 2027 · 6:00 PM</div><h3>The Reception</h3><p>Come dressed like a celebrity. Eat like nobody is watching. Dance like your relatives aren't recording.</p><p><b>📍 Sample: Royal Celebration Hall, Chennai</b></p></article>
+  <article class="event reveal"><div class="emoji">💍</div><div class="date">25 JANUARY 2027 · 7:30 AM</div><h3>The Muhurtham</h3><p>Yes, it's early. Yes, we know. Coffee will be available. Your attendance is compulsory (emotionally).</p><p><b>📍 Sample: Royal Celebration Hall, Chennai</b></p></article>
+ </div></div></section>
+
+<section class="gallery" id="gallery"><div class="wrap"><div class="center reveal"><div class="section-tag">EVIDENCE THAT WE'RE IN LOVE</div><h2 class="section-title">The photo dump 📸</h2><p class="sub">A few memories before we become one another's permanent notification.</p></div>
+ <div class="gallery-grid">
+  <div class="photo reveal" onclick="openPhoto(this)"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85" alt="Wedding memory"></div>
+  <div class="photo reveal" onclick="openPhoto(this)"><img src="https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=800&q=85" alt="Wedding memory"></div>
+  <div class="photo reveal" onclick="openPhoto(this)"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=85" alt="Wedding memory"></div>
+  <div class="photo reveal" onclick="openPhoto(this)"><img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=800&q=85" alt="Wedding memory"></div>
+  <div class="photo reveal" onclick="openPhoto(this)"><img src="https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=800&q=85" alt="Wedding memory"></div>
+  <div class="photo reveal" onclick="openPhoto(this)"><img src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?auto=format&fit=crop&w=800&q=85" alt="Wedding memory"></div>
+ </div><p class="center" style="margin-top:35px">⚠️ Warning: Excessive cuteness. Viewer discretion advised.</p></div></section>
+
+
+<section class="game-section" id="game"><div class="wrap"><div class="center reveal"><div class="section-tag">A VERY IMPORTANT PRE-WEDDING TEST</div><h2 class="section-title">Catch the runaway rings! 💍</h2><p class="sub">The wedding rings are escaping because they heard about the guest list. Catch as many as you can in 15 seconds. Ready, steady, panic!</p></div>
+ <div class="game-card reveal"><div class="game-top"><span>⏱️ Time: <b id="gameTime">15</b>s</span><span>🏆 Score: <b id="gameScore">0</b></span><span>Best: <b id="gameBest">0</b></span></div><div class="game-arena" id="gameArena"><div class="game-intro" id="gameIntro"><div class="game-big-emoji">💍🏃‍♀️💨</div><h3>THE RINGS ARE ON THE RUN!</h3><p>Tap the rings before they escape. No cheating, aunty is watching. 👀</p><button class="pill pink" id="startGame" type="button">Start the madness 🎮</button></div></div><div class="game-bottom"><span id="gameMessage">Winner gets imaginary wedding cake. 🍰</span><button class="pill yellow" id="restartGame" type="button">Play again ↻</button></div></div>
+</div></section>
+
+<section class="location"><div class="wrap"><div class="center reveal"><div class="section-tag">DON'T GET LOST, PLEASE</div><h2 class="section-title">Find the party 📍</h2><p class="sub">Google Maps is your friend. Asking the auto anna is also allowed.</p></div>
+ <div class="map-card reveal"><div class="map-copy"><div style="font-size:2.5rem">🏛️</div><h2>Royal Celebration Hall</h2><p>Sample venue address,<br>Chennai, Tamil Nadu, India</p><p><b>Reception:</b> 24 Jan · 6 PM<br><b>Muhurtham:</b> 25 Jan · 7:30 AM</p><a class="pill pink" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Chennai+Tamil+Nadu">Get Directions ↗</a></div>
+ <iframe title="Sample Chennai map" loading="lazy" src="https://maps.google.com/maps?q=Chennai%2C%20Tamil%20Nadu&t=&z=12&ie=UTF8&iwloc=&output=embed"></iframe></div></div></section>
+
+<section class="rsvp" id="rsvp"><div class="wrap"><div class="center reveal"><div class="section-tag">WE NEED A HEADCOUNT (AND YOUR APPETITE)</div><h2 class="section-title">Are you coming? 🥹</h2><p class="sub">Please RSVP. We need to know how many plates of biryani to order.</p></div>
+ <form class="form-card reveal" id="rsvpForm"><div class="field"><label>Your name</label><input id="guestName" required placeholder="Your full name"></div>
+ <div class="form-row"><div class="field"><label>Are you coming?</label><select id="attendance" required><option value="">Choose one</option><option>Yes! Save me a plate 🍗</option><option>No, sadly 😭</option><option>Maybe, depends on the menu 🤔</option></select></div><div class="field"><label>Number of guests</label><select id="guestCount"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div></div>
+ <div class="field"><label>Any special message? (Optional)</label><textarea id="guestMessage" placeholder="I promise not to steal the centrepiece..."></textarea></div>
+ <button class="pill pink" type="submit" style="width:100%">Submit my RSVP 💌</button><p style="font-size:.78rem;color:#817785;text-align:center">Demo mode: this saves on this device and opens WhatsApp sharing. Connect a backend for shared guest responses.</p></form></div></section>
+
+<section class="wishes"><div class="wrap"><div class="center reveal"><div class="section-tag">SAY SOMETHING NICE (OR FUNNY)</div><h2 class="section-title">Wall of wishes 💬</h2><p class="sub">Bless us with your wisdom. Or roast us gently. Your choice.</p></div>
+ <form class="wish-form reveal" id="wishForm"><div class="field"><label>Your name</label><input id="wishName" required placeholder="Who is this legend?"></div><div class="field"><label>Your message</label><textarea id="wishText" required placeholder="May your Wi-Fi always be strong and your arguments short..."></textarea></div><button class="pill yellow" style="width:100%">Post your wish ✨</button></form>
+ <div class="wish-list" id="wishList"><div class="wish" style="--r:-2deg"><b>Best Friend</b><p>"Finally! Someone has accepted the lifetime subscription. Congrats! 😂"</p></div><div class="wish" style="--r:2deg"><b>College Gang</b><p>"We will miss your single era. Not really. All the best! ❤️"</p></div><div class="wish" style="--r:-1deg"><b>Anonymous</b><p>"May your love be modern and your in-laws be on silent mode."</p></div></div>
+</div></section>
+
+<footer><div class="script">Save us a dance!</div><h2 style="font-size:2.5rem;margin:8px">LET'S MAKE SOME MEMORIES 🥳</h2><p>Lots of love, laughter & unlimited biryani.</p><p>Made with ❤️, mild panic & too much excitement.</p><button class="pill yellow" onclick="shareInvite()">Share the madness ↗</button><p style="font-size:.75rem;margin-top:28px">© The Wedding Chaos · Sample invitation template</p></footer>
+
+<button class="music" id="musicBtn" title="Toggle fun music" aria-label="Toggle music">♫</button>
+<div class="toast" id="toast"></div>
+<div class="modal" id="photoModal" onclick="closePhoto()"><button class="close" aria-label="Close">×</button><img id="modalImg" alt="Expanded gallery photo"></div>
+<script>
+/* ================= EDIT YOUR WEDDING DETAILS HERE ================= */
+const WEDDING = {
+  bride: "Priya", groom: "Arun",
+  date: "2027-01-25T07:30:00+05:30",
+  venue: "Royal Celebration Hall, Chennai",
+  whatsappNumber: "" // Add country code, e.g. 919876543210. Leave blank to use share sheet.
+};
+/* ================================================================ */
+const $ = id => document.getElementById(id);
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000)}
+// Scroll progress
+addEventListener('scroll',()=>{let h=document.documentElement; $('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+// Reveal-on-scroll
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('show');observer.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+// Countdown
+function tick(){let diff=new Date(WEDDING.date)-new Date();if(diff<0)diff=0;const vals=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];['days','hours','mins','secs'].forEach((id,i)=>$(id).textContent=String(vals[i]).padStart(2,'0'))}
+tick();setInterval(tick,1000);
+// Confetti
+function confetti(n=90){const colors=['#ff8fab','#ffe27a','#a8e6cf','#cdb4db','#ffb88c'];for(let i=0;i<n;i++){let e=document.createElement('i');e.className='confetti';e.style.left=Math.random()*100+'vw';e.style.background=colors[i%colors.length];e.style.borderRadius=Math.random()>.5?'50%':'2px';e.style.animationDuration=(2+Math.random()*3)+'s';e.style.animationDelay=Math.random()*.7+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),6000)}}
+setTimeout(()=>confetti(35),900);
+// Gallery
+function openPhoto(el){$('modalImg').src=el.querySelector('img').src;$('photoModal').classList.add('open')}
+function closePhoto(){$('photoModal').classList.remove('open')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto()});
+// Share
+async function shareInvite(){const data={title:'The Wedding Chaos 😂',text:'Finally! They are getting married. Come for the wedding, stay for the biryani! 🥳',url:location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);toast('Invitation link copied! Share it with your gang 🎉')}else toast('Copy this page URL and share it with your friends!')}catch(e){}}
+// RSVP demo: local storage + optional WhatsApp message
+$('rsvpForm').addEventListener('submit',e=>{e.preventDefault();const r={name:$('guestName').value,attendance:$('attendance').value,guests:$('guestCount').value,message:$('guestMessage').value,date:new Date().toISOString()};const list=JSON.parse(localStorage.getItem('wedding_rsvps_demo')||'[]');list.push(r);localStorage.setItem('wedding_rsvps_demo',JSON.stringify(list));confetti(45);toast('RSVP saved on this device! 🎉');const msg=`Wedding RSVP 😂%0AName: ${encodeURIComponent(r.name)}%0AResponse: ${encodeURIComponent(r.attendance)}%0AGuests: ${encodeURIComponent(r.guests)}%0AMessage: ${encodeURIComponent(r.message)}`;if(WEDDING.whatsappNumber){window.open(`https://wa.me/${WEDDING.whatsappNumber}?text=${msg}`,'_blank')}else if(navigator.share){navigator.share({title:'Wedding RSVP',text:decodeURIComponent(msg.replaceAll('%0A','\n'))}).catch(()=>{})}e.target.reset()});
+// Wishes demo: local storage
+function renderWishes(){const saved=JSON.parse(localStorage.getItem('wedding_wishes_demo')||'[]');saved.slice().reverse().forEach(w=>addWishCard(w.name,w.text,false))}
+function addWishCard(name,text,save=true){const card=document.createElement('div');card.className='wish';card.style.setProperty('--r',(Math.random()*4-2)+'deg');const b=document.createElement('b');b.textContent=name;const p=document.createElement('p');p.textContent='“'+text+'”';card.append(b,p);$('wishList').prepend(card);if(save){const a=JSON.parse(localStorage.getItem('wedding_wishes_demo')||'[]');a.push({name,text});localStorage.setItem('wedding_wishes_demo',JSON.stringify(a))}}
+$('wishForm').addEventListener('submit',e=>{e.preventDefault();addWishCard($('wishName').value,$('wishText').value);e.target.reset();confetti(25);toast('Your wish has been added! 💖')});renderWishes();
+// Tiny original WebAudio chime; no music file required. Browser starts audio only after tap.
+let audioCtx=null, musicOn=false, musicTimer=null, note=0;
+function playNote(){if(!musicOn||!audioCtx)return;const seq=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=seq[note++%seq.length];gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.055,audioCtx.currentTime+.04);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.42);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.45)}
+$('musicBtn').addEventListener('click',async()=>{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')await audioCtx.resume();musicOn=!musicOn;$('musicBtn').classList.toggle('playing',musicOn);$('musicBtn').textContent=musicOn?'♫':'♪';if(musicOn){playNote();musicTimer=setInterval(playNote,480);toast('Tiny celebration tune ON 🎶')}else{clearInterval(musicTimer);toast('Music paused. Shhh…') }});
+
+// Couple initials and the prominent wedding date are generated from WEDDING details.
+function initials(name){return (name||'?').trim().split(/\s+/).filter(Boolean).map(part=>part[0].toUpperCase()).slice(0,2).join('')||'?'}
+$('brandMark').textContent=initials(WEDDING.groom)+'&'+initials(WEDDING.bride);
+const prettyDate=new Date(WEDDING.date);
+if(!isNaN(prettyDate)){ $('bigWeddingDate').textContent=prettyDate.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'}).toUpperCase(); }
+
+// Mini-game: catch as many bouncing wedding rings as possible in 15 seconds.
+let gameRunning=false,gameScore=0,gameSeconds=15,gameLoop=null,spawnLoop=null;
+const arena=$('gameArena');
+function updateGame(){ $('gameScore').textContent=gameScore; $('gameTime').textContent=gameSeconds; }
+function spawnRing(){
+ if(!gameRunning)return;
+ const ring=document.createElement('button');ring.type='button';ring.className='ring-target';ring.textContent=['💍','💖','💎'][Math.floor(Math.random()*3)];
+ ring.setAttribute('aria-label','Catch the wedding ring');
+ const maxX=Math.max(0,arena.clientWidth-55),maxY=Math.max(0,arena.clientHeight-65);
+ ring.style.left=(Math.random()*maxX)+'px';ring.style.top=(Math.random()*maxY)+'px';
+ ring.addEventListener('click',()=>{if(!gameRunning)return;gameScore++;updateGame();ring.remove();if(gameScore===10)$('gameMessage').textContent='Legend! The rings fear you. 🏆';else $('gameMessage').textContent=['Nice catch!','Fast hands!','The couple approves!','Biryani-level reflexes!'][Math.floor(Math.random()*4)];});
+ arena.appendChild(ring);setTimeout(()=>ring.remove(),1250);
+}
+function endGame(){
+ gameRunning=false;clearInterval(gameLoop);clearInterval(spawnLoop);
+ arena.querySelectorAll('.ring-target').forEach(el=>el.remove());
+ const best=Math.max(gameScore,Number(localStorage.getItem('wedding_ring_best')||0));
+ localStorage.setItem('wedding_ring_best',best);$('gameBest').textContent=best;
+ const intro=document.createElement('div');intro.className='game-intro';intro.innerHTML=`<div class="game-big-emoji">${gameScore>=10?'🏆🥳':'😂💍'}</div><h3>${gameScore>=10?'RING CATCHING CHAMPION!':'TIME UP, LEGEND!'}</h3><p>You caught <b>${gameScore}</b> rings. ${gameScore>=10?'You are officially in charge of the wedding jewellery.':'The rings escaped, but at least you tried.'}</p><button class="pill pink" type="button" onclick="startRingGame()">Play again 🎮</button>`;
+ arena.replaceChildren(intro);confetti(gameScore>=10?70:25);
+}
+function startRingGame(){
+ gameRunning=true;gameScore=0;gameSeconds=15;updateGame();$('gameMessage').textContent='GO GO GO! Catch those rings!';arena.replaceChildren();
+ spawnRing();spawnLoop=setInterval(spawnRing,430);
+ gameLoop=setInterval(()=>{gameSeconds--;updateGame();if(gameSeconds<=0)endGame()},1000);
+}
+$('startGame').addEventListener('click',startRingGame);
+$('restartGame').addEventListener('click',startRingGame);
+$('gameBest').textContent=localStorage.getItem('wedding_ring_best')||'0';
+
+</script>
+</body>
+</html>
