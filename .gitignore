@@ -1,0 +1,36 @@
+# Environment variables & secrets (NEVER commit real credentials)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+service-account*.json
+credentials*.json
+google-credentials*.json
+
+# Vercel local artifacts
+.vercel/
+
+# Dependencies & caches
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Large raw media & temporary exports (host optimized clips on CDN or release assets)
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.zip
+tmp/
+temp/
+*.log
